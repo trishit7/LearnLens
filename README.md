@@ -5,6 +5,11 @@ LearnLens is a full-stack analytics and policy-simulation platform addressing **
 It combines a **FastAPI** backend (with ERWI scoring, K-Means country clustering, 5-year forecasting, and a What-If Resource & Retention Simulator) with an interactive single-page **frontend** featuring a global choropleth map, country deep-dives, Plotly.js visualizations, and live policy simulations.
 
 ---
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-learnlens--tk.vercel.app-0D7A5F?style=for-the-badge&logo=vercel&logoColor=white)](https://learnlens-tk.vercel.app/)
+[![CI](https://github.com/trishit7/LearnLens/actions/workflows/deploy.yml/badge.svg)](https://github.com/trishit7/LearnLens/actions/workflows/deploy.yml)
+
+**Live Site:** [https://learnlens-tk.vercel.app/](https://learnlens-tk.vercel.app/)
+---
 
 ## Features
 
