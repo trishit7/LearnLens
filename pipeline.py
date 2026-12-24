@@ -296,6 +296,7 @@ class EduCyclePipeline:
         self.sdg12_records: Dict[str, Dict[str, Any]] = {}
 
         # Scaler artifacts for live simulation
+        from sklearn.preprocessing import MinMaxScaler
         self.scaler_lays = MinMaxScaler()
         self.scaler_drop = MinMaxScaler()
         self.scaler_oos = MinMaxScaler()
