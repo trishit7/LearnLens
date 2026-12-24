@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LearnLens</title>
+
+  <!-- Prevent theme flash on initial load -->
+  <script>
+    (function () {
+      const saved = localStorage.getItem("learnlens_theme");
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.setAttribute("data-theme", saved || (prefersDark ? "dark" : "light"));
+    })();
+  </script>
+
+  <!-- Unified LearnLens SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F172A'/%3E%3Ccircle cx='32' cy='32' r='16' fill='none' stroke='%2334D399' stroke-width='4.5'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23FAFAF8'/%3E%3Ccircle cx='36' cy='28' r='2.4' fill='%23F59E0B'/%3E%3C/svg%3E" />
+
+  <!-- Editorial Typography: Instrument Serif + Dancing Script + Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
+</head>
+<body>
+  <!-- Top Persistent Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand" id="brandHomeTrigger" role="button" tabindex="0" title="Go to Home">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="24" height="24">
+            <circle cx="32" cy="32" r="20" fill="none" stroke="#34D399" stroke-width="5"/>
+            <circle cx="32" cy="32" r="7.5" fill="#FAFAF8"/>
+            <circle cx="37" cy="27" r="3" fill="#F59E0B"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">Learn<span class="brand-italic">Lens</span></h1>
+          <p class="brand-tagline">Global Education Intelligence</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="country-picker-wrap">
+          <i class="fa-solid fa-earth-asia search-icon" aria-hidden="true"></i>
+          <label for="countrySelect" class="sr-only">Select country</label>
+          <select id="countrySelect" class="country-search country-select" aria-keyshortcuts="/" title="Press / to jump here"></select>
+        </div>
+
+        <!-- Light / Dark Mode Toggle -->
+        <button id="themeToggleBtn" class="theme-toggle" type="button" aria-label="Toggle Light and Dark Mode" title="Switch Light / Dark Mode">
+          <span class="theme-toggle-track">
+            <i class="fa-solid fa-sun sun-icon" aria-hidden="true"></i>
+            <i class="fa-solid fa-moon moon-icon" aria-hidden="true"></i>
+            <span class="theme-toggle-thumb"></span>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 5 Navigation Tabs -->
+    <nav class="tab-nav" role="tablist" aria-label="Dashboard Views">
+      <button id="tab-btn-home" class="tab-btn active" data-tab="home" role="tab" aria-controls="tab-home" aria-selected="true" tabindex="0">
+        <i class="fa-solid fa-house"></i> Home
+      </button>
+      <button id="tab-btn-global" class="tab-btn" data-tab="global" role="tab" aria-controls="tab-global" aria-selected="false" tabindex="-1">
+        <i class="fa-solid fa-earth-americas"></i> Global Overview
+      </button>
+      <button id="tab-btn-country" class="tab-btn" data-tab="country" role="tab" aria-controls="tab-country" aria-selected="false" tabindex="-1">
+        <i class="fa-solid fa-chart-line"></i> Country Deep-Dive
+      </button>
+      <button id="tab-btn-sdg12" class="tab-btn" data-tab="sdg12" role="tab" aria-controls="tab-sdg12" aria-selected="false" tabindex="-1">
+        <i class="fa-solid fa-recycle"></i> SDG 12 Recommender
+      </button>
+      <button id="tab-btn-simulator" class="tab-btn" data-tab="simulator" role="tab" aria-controls="tab-simulator" aria-selected="false" tabindex="-1">
+        <i class="fa-solid fa-sliders"></i> What-If Simulator
+      </button>
+    </nav>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  </header>
+
+  <main class="main-container">
+    <!-- Global Loading / Error Banner -->
+    <div id="statusBanner" class="status-banner hidden" role="alert"></div>
+
+    <!-- ==========================================
+         TAB 0: HOMEPAGE
+    =========================================== -->
+    <section id="tab-home" class="tab-panel active" role="tabpanel" aria-labelledby="tab-btn-home" tabindex="-1">
+      <!-- Hero: scroll gallery (heading -> image ring -> cards). Driven by gallery.js -->
+      <div class="hero-gallery" id="heroGallery">
+        <div class="gh-stage" id="ghStage">
+          <!-- Background photo (images/hero-students.jpg). A soft wash keeps the text readable -->
+          <div class="gh-bg" id="ghBg" aria-hidden="true">
+            <img src="images/hero-students.jpg" alt="" data-fb="hero-students.jpg|Students_Studying_Under_the_Tree.png|images/Students_Studying_Under_the_Tree.png"
+                 onerror="var f=(this.dataset.fb||'').split('|').filter(Boolean);if(f.length){this.dataset.fb=f.slice(1).join('|');this.src=f[0];}else{this.remove();}" />
+            <span class="gh-bg-veil" id="ghBgVeil"></span>
+          </div>
+          <!-- Drop your own photos in /images as gallery-01.jpg ... gallery-10.jpg; tiles show until then -->
+          <div class="gh-ring" id="ghRing" aria-hidden="true">
+        <figure class="gh-img" style="--k:1.0">
+          <div class="gh-tile gh-t-emerald"><i class="fa-solid fa-chalkboard-user"></i><span>Classrooms</span></div>
+          <img src="images/gallery-01.jpg" alt="" loading="lazy" onerror="this.remove()" />
+        </figure>
+        <figure class="gh-img" style="--k:0.82">
+          <div class="gh-tile gh-t-ochre"><i class="fa-solid fa-book-open-reader"></i><span>Textbook Banks</span></div>
+          <img src="images/gallery-02.jpg" alt="" loading="lazy" onerror="this.remove()" />
+        </figure>
+        <figure class="gh-img" style="--k:1.12">
+          <div class="gh-tile gh-t-rose"><i class="fa-solid fa-person-dress"></i><span>Girls' Education</span></div>
+          <img src="images/gallery-03.jpg" alt="" loading="lazy" onerror="this.remove()" />
+        </figure>
+        <figure class="gh-img" style="--k:0.9">
+          <div class="gh-tile gh-t-cobalt"><i class="fa-solid fa-chart-line"></i><span>Learning Data</span></div>
+          <img src="images/gallery-04.jpg" alt="" loading="lazy" onerror="this.remove()" />
+        </figure>
+        <figure class="gh-img" style="--k:1.05">
+          <div class="gh-tile gh-t-lavender"><i class="fa-solid fa-earth-asia"></i><span>Global Reach</span></div>
+          <img src="images/gallery-05.jpg" alt="" loading="lazy" onerror="this.remove()" />
+        </figure>
+        <figure class="gh-img" style="--k:0.86">
+          <div class="gh-tile gh-t-emerald"><i class="fa-solid fa-recycle"></i><span>Circular Reuse</span></div>
+          <img src="images/gallery-06.jpg" alt="" loading="lazy" onerror="this.remove()" />
+        </figure>
+        <figure class="gh-img" style="--k:1.1">
+          <div class="gh-tile gh-t-ochre"><i class="fa-solid fa-solar-panel"></i><span>Solar Hubs</span></div>
+          <img src="images/gallery-07.jpg" alt="" loading="lazy" onerror="this.remove()" />
+        </figure>
+        <figure class="gh-img" style="--k:0.92">
+          <div class="gh-tile gh-t-cobalt"><i class="fa-solid fa-graduation-cap"></i><span>Graduation</span></div>
+          <img src="images/gallery-08.jpg" alt="" loading="lazy" onerror="this.remove()" />
+        </figure>
+        <figure class="gh-img" style="--k:1.0">
+          <div class="gh-tile gh-t-rose"><i class="fa-solid fa-children"></i><span>Every Child</span></div>
+          <img src="images/gallery-09.jpg" alt="" loading="lazy" onerror="this.remove()" />
+        </figure>
+        <figure class="gh-img" style="--k:0.84">
+          <div class="gh-tile gh-t-lavender"><i class="fa-solid fa-seedling"></i><span>Growth</span></div>
+          <img src="images/gallery-10.jpg" alt="" loading="lazy" onerror="this.remove()" />
+        </figure>
+          </div>
+
+        <div class="hero-content" id="ghHero">
+          <div class="hero-logo-lockup stagger-1">
+            <span class="hero-logo-icon" aria-hidden="true">
+              <svg viewBox="0 0 64 64" width="32" height="32">
+                <circle cx="32" cy="32" r="20" fill="none" stroke="#34D399" stroke-width="5"/>
+                <circle cx="32" cy="32" r="7.5" fill="#FAFAF8"/>
+                <circle cx="37" cy="27" r="3" fill="#F59E0B"/>
+              </svg>
+            </span>
+            <h2 class="hero-brand-name">Learn<span>Lens</span></h2>
+          </div>
+
+          <p class="hero-tagline-cursive stagger-2">“See the gaps. Understand the impact. Shape the future.”</p>
+          <p class="hero-subtitle stagger-3">Turning global education data into insights for a better tomorrow.</p>
+
+          <div class="hero-actions stagger-4">
+            <button class="btn btn-primary btn-lg" type="button" onclick="switchTab('global')">
+              <span>Explore Global Map</span>
+              <i class="fa-solid fa-arrow-right btn-icon-slide"></i>
+            </button>
+            <button class="btn btn-secondary btn-lg" type="button" onclick="switchTab('simulator')">
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+              <span>Try What-If Simulator</span>
+            </button>
+          </div>
+        </div>
+
+          <div class="gh-phase-b" id="ghPhaseB">
+            <div class="gh-head" id="ghHead">
+              <span class="cursive-eyebrow">What We Built</span>
+              <h2 class="editorial-heading">Bridging Education Access &amp; <em>Resource Sustainability</em></h2>
+              <p class="section-desc">
+                Millions of students enroll in primary school yet drop out before secondary—or attend without achieving
+          Learning-Adjusted Years of School (LAYS). LearnLens pinpoints where educational materials and funding are
+          underutilized and prescribes circular, high-impact SDG 12 interventions.
+              </p>
+            </div>
+            <div class="gh-cards" id="ghCards">
+          <div class="gh-card">
+          <article class="feature-card fc-emerald" onclick="switchTab('global')">
+            <div class="fc-icon"><i class="fa-solid fa-globe"></i></div>
+            <h3>Global Waste Index</h3>
+            <p>Interactive world network map tracking our <strong>Educational Resource Waste Index (ERWI)</strong> across 185+ nations.</p>
+            <span class="fc-link">Open Map <i class="fa-solid fa-chevron-right"></i></span>
+          </article>
+          </div>
+          <div class="gh-card">
+          <article class="feature-card fc-cobalt" onclick="switchTab('country')">
+            <div class="fc-icon"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+            <h3>Country Deep-Dive</h3>
+            <p>Uncover primary-to-secondary drop-off cliffs, gender parity gaps, LAYS history, and <strong>5-year ML forecasts</strong>.</p>
+            <span class="fc-link">Inspect Trends <i class="fa-solid fa-chevron-right"></i></span>
+          </article>
+          </div>
+          <div class="gh-card">
+          <article class="feature-card fc-ochre" onclick="switchTab('sdg12')">
+            <div class="fc-icon"><i class="fa-solid fa-seedling"></i></div>
+            <h3>SDG 12 Recommender</h3>
+            <p>ML clustering segments countries into 4 archetypes and prescribes <strong>reusable kits & circular textbook banks</strong>.</p>
+            <span class="fc-link">View Strategies <i class="fa-solid fa-chevron-right"></i></span>
+          </article>
+          </div>
+          <div class="gh-card">
+          <article class="feature-card fc-rose" onclick="switchTab('simulator')">
+            <div class="fc-icon"><i class="fa-solid fa-flask"></i></div>
+            <h3>What-If Simulator</h3>
+            <p>Test policy levers live—simulate retention boosts and circular material shifts to project <strong>CO₂ & paper savings</strong>.</p>
+            <span class="fc-link">Run Simulation <i class="fa-solid fa-chevron-right"></i></span>
+          </article>
+          </div>
+            </div>
+          </div>
+
+          <button class="scroll-cue" id="scrollCue" type="button" aria-label="Scroll down"><span></span></button>
+        </div>
+      </div>
+
+      <!-- Global Snapshot Strip -->
+      <div class="impact-strip reveal">
+        <div class="impact-stat">
+          <strong>185+</strong>
+          <span>Countries Analyzed</span>
+        </div>
+        <div class="impact-stat">
+          <strong>200 Yrs</strong>
+          <span>Historical Education Span</span>
+        </div>
+        <div class="impact-stat">
+          <strong>248.5M</strong>
+          <span>Out-of-School Youth Tracked</span>
+        </div>
+        <div class="impact-stat">
+          <strong>4 Tiers</strong>
+          <span>ML SDG 12 Archetypes</span>
+        </div>
+      </div>
+
+      <!-- How LearnLens Works (3-Step Pipeline) -->
+      <div class="home-section-head reveal">
+        <span class="cursive-eyebrow">Under the Hood</span>
+        <h2 class="editorial-heading">How Our <em>Data-to-Action</em> Engine Works</h2>
+      </div>
+
+      <div class="pipeline-grid reveal">
+        <article class="pipeline-card">
+          <span class="step-num">01</span>
+          <h3>Multi-Dataset Fusion</h3>
+          <p>We unify 4 global education datasets—Basic Education Share (1820–2020), Gender Enrolment Gaps, Learning-Adjusted Years of School (LAYS), and Out-of-School Youth—into one clean country-year matrix.</p>
+        </article>
+        <article class="pipeline-card">
+          <span class="step-num">02</span>
+          <h3>ERWI Scoring & ML Clustering</h3>
+          <p>Our composite <strong>ERWI (0–100)</strong> quantifies where educational spending and printed materials fail to convert into lasting literacy, while K-Means clustering assigns each nation an intervention tier.</p>
+        </article>
+        <article class="pipeline-card">
+          <span class="step-num">03</span>
+          <h3>Circular SDG 12 Simulation</h3>
+          <p>Policymakers test retention boosts and reusable learning material adoption in real time—projecting students retained, LAYS gained, and tonnes of paper & CO₂ saved.</p>
+        </article>
+      </div>
+
+      <!-- Why SDG 12 + Education Matters -->
+      <article class="card editorial-split reveal">
+        <div class="split-left">
+          <span class="eyebrow">The Core Challenge</span>
+          <h2 class="editorial-heading-sm">Why Education Efficiency Is an <em>SDG 12</em> Imperative</h2>
+          <p>
+            Every textbook printed for a student who drops out before secondary school—and every classroom dollar that
+            fails to produce foundational literacy—represents both lost human potential and avoidable material waste.
+          </p>
+          <p>
+            By pairing retention analytics with circular learning models (textbook buy-back pools, durable modular kits,
+            and offline digital hubs), LearnLens helps ministries do more with less while building climate-literate youth.
+          </p>
+          <button class="btn btn-primary" type="button" onclick="switchTab('sdg12')">
+            <span>Explore Circular Strategies</span>
+            <i class="fa-solid fa-arrow-right btn-icon-slide"></i>
+          </button>
+        </div>
+        <div class="split-right">
+          <div class="mini-highlight">
+            <i class="fa-solid fa-book-open-reader"></i>
+            <div>
+              <strong>Up to 60% Less Print Waste</strong>
+              <p>District-level circular textbook banks rotate durable editions across 4+ student cohorts.</p>
+            </div>
+          </div>
+          <div class="mini-highlight">
+            <i class="fa-solid fa-venus-mars"></i>
+            <div>
+              <strong>Closing Secondary Gender Cliffs</strong>
+              <p>Pinpoints exact regions where female out-of-school rates spike during the primary-to-secondary transition.</p>
+            </div>
+          </div>
+          <div class="mini-highlight">
+            <i class="fa-solid fa-earth-asia"></i>
+            <div>
+              <strong>Sustainability Literacy at Scale</strong>
+              <p>Targets climate & circular-economy curricula to the regions that need resource resilience most.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Contact Us & Creators (Homepage Only) -->
+      <section class="home-contact-panel reveal" id="contactSection">
+        <div class="footer-inner">
+          <div class="footer-col">
+            <div class="footer-brand">
+              <svg viewBox="0 0 64 64" width="24" height="24" style="vertical-align: -4px; margin-right: 6px;">
+                <circle cx="32" cy="32" r="20" fill="none" stroke="#34D399" stroke-width="5"/>
+                <circle cx="32" cy="32" r="7.5" fill="#FAFAF8"/>
+                <circle cx="37" cy="27" r="3" fill="#F59E0B"/>
+              </svg>
+              Learn<span>Lens</span>
+            </div>
+            <p class="footer-cursive">See the gaps. Understand the impact. Shape the future.</p>
+            <p class="footer-desc">
+              Turning global education data into insights for a better tomorrow—built to advance UN SDG 12 by reducing educational resource waste and improving secondary retention.
+            </p>
+
+            <div class="creators-box">
+              <div class="creator-row">
+                <span><strong>Krimsi Shah</strong></span>
+                <div class="creator-links">
+                  <a href="https://www.linkedin.com/in/krimsi-shah-b80bb03ab/" target="_blank" rel="noopener" class="social-icon" title="Krimsi Shah on LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                  <a href="mailto:krimsi27hihi@gmail.com" class="social-icon" title="Email Krimsi Shah"><i class="fa-solid fa-envelope"></i></a>
+                </div>
+              </div>
+              <div class="creator-row">
+                <span><strong>Trishit Shah</strong></span>
+                <div class="creator-links">
+                  <a href="https://www.linkedin.com/in/trishit-shah-879929369/" target="_blank" rel="noopener" class="social-icon" title="Trishit Shah on LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                  <a href="mailto:shahgamer2007@gmail.com" class="social-icon" title="Email Trishit Shah"><i class="fa-solid fa-envelope"></i></a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="footer-col footer-contact-col">
+            <h4><i class="fa-solid fa-paper-plane"></i> Contact Us</h4>
+            <p class="contact-sub">Have dataset suggestions, policy questions, or want to collaborate? Reach both of us directly:</p>
+            <form id="contactForm" class="contact-form">
+              <div class="form-row">
+                <input type="text" id="contactName" placeholder="Your Name" required />
+                <input type="email" id="contactEmail" placeholder="Your Email" required />
+              </div>
+              <textarea id="contactMsg" rows="3" placeholder="Write your message..." required></textarea>
+              <button type="submit" id="contactSubmitBtn" class="btn btn-primary">
+                <span>Send Message</span>
+                <i class="fa-solid fa-paper-plane btn-icon-slide"></i>
+              </button>
+              <p id="contactFeedback" class="contact-feedback hidden" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==========================================
+         TAB 1: GLOBAL OVERVIEW
+    =========================================== -->
+    <section id="tab-global" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-global" tabindex="-1" hidden>
+      <div class="kpi-grid">
+        <article class="kpi-card kpi-cobalt">
+          <div class="kpi-top">
+            <span class="kpi-label">Global Avg ERWI Score</span>
+            <i class="fa-solid fa-gauge-high kpi-icon"></i>
+          </div>
+          <strong id="kpi-avg-erwi" class="kpi-value">--</strong>
+          <span class="kpi-meta">0–100 scale (lower is more efficient)</span>
+        </article>
+
+        <article class="kpi-card kpi-emerald">
+          <div class="kpi-top">
+            <span class="kpi-label">Global Avg LAYS</span>
+            <i class="fa-solid fa-graduation-cap kpi-icon"></i>
+          </div>
+          <strong id="kpi-avg-lays" class="kpi-value">--</strong>
+          <span class="kpi-meta">Learning-Adjusted Years of School</span>
+        </article>
+
+        <article class="kpi-card kpi-ochre">
+          <div class="kpi-top">
+            <span class="kpi-label">Total Out-of-School Youth</span>
+            <i class="fa-solid fa-children kpi-icon"></i>
+          </div>
+          <strong id="kpi-total-oos" class="kpi-value">--</strong>
+          <span class="kpi-meta">Primary & secondary school age</span>
+        </article>
+
+        <article class="kpi-card kpi-rose">
+          <div class="kpi-top">
+            <span class="kpi-label">High-Risk Countries</span>
+            <i class="fa-solid fa-triangle-exclamation kpi-icon"></i>
+          </div>
+          <strong id="kpi-high-risk" class="kpi-value risk-high-text">--</strong>
+          <span class="kpi-meta">Priority targets for SDG 12 action</span>
+        </article>
+      </div>
+
+      <article class="card map-card">
+        <div class="card-header">
+          <div>
+            <h2>Global Educational Resource Waste Index (ERWI)</h2>
+            <p class="card-subtitle">Click any country pin on the network map to open its Country Deep-Dive profile.</p>
+          </div>
+          <div class="legend-inline">
+            <span class="dot dot-low"></span> Efficient
+            <span class="dot dot-med"></span> Moderate Waste
+            <span class="dot dot-high"></span> High Waste Risk
+          </div>
+        </div>
+        <div id="globalMapChart" class="chart-box map-box"></div>
+      </article>
+
+      <article class="card table-card">
+        <div class="card-header">
+          <div>
+            <h2>Top Priority Countries for SDG 12 Resource Optimization</h2>
+            <p class="card-subtitle">Ranked by ERWI score. Click any row to inspect historical trends and interventions.</p>
+          </div>
+        </div>
+        <div class="table-toolbar">
+          <div class="filter-chips" id="tierFilters" role="group" aria-label="Filter countries by cluster tier">
+            <button type="button" class="filter-chip is-active" data-tier="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-chip" data-tier="Access Deficit" aria-pressed="false">Access Deficit</button>
+            <button type="button" class="filter-chip" data-tier="Retention Cliff" aria-pressed="false">Retention Cliff</button>
+            <button type="button" class="filter-chip" data-tier="Quality Deficit" aria-pressed="false">Quality Deficit</button>
+            <button type="button" class="filter-chip" data-tier="Benchmark Leader" aria-pressed="false">Benchmark Leader</button>
+          </div>
+          <label class="table-search">
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            <span class="sr-only">Search countries</span>
+            <input type="search" id="tableSearch" placeholder="Search countries" autocomplete="off" />
+          </label>
+        </div>
+        <p id="tableResultCount" class="table-count" role="status" aria-live="polite"></p>
+
+        <div class="table-wrap">
+          <table class="data-table" id="priorityTable">
+            <thead>
+              <tr>
+                <th data-sort="rank" tabindex="0" aria-sort="ascending">Rank</th>
+                <th data-sort="entity" tabindex="0" aria-sort="none">Country</th>
+                <th data-sort="erwi_score" tabindex="0" aria-sort="none">ERWI Score</th>
+                <th data-sort="lays" tabindex="0" aria-sort="none">LAYS</th>
+                <th data-sort="primary_to_secondary_drop" tabindex="0" aria-sort="none">Primary→Sec Drop</th>
+                <th data-sort="total_out_of_school" tabindex="0" aria-sort="none">Out-of-School</th>
+                <th data-sort="cluster_tier" tabindex="0" aria-sort="none">Cluster Tier</th>
+              </tr>
+            </thead>
+            <tbody id="priorityTableBody"></tbody>
+          </table>
+        </div>
+      </article>
+
+      <div class="regional-grid">
+        <article class="card regional-card">
+          <span class="pill-badge tier-access">Sub-Saharan Africa</span>
+          <h3>Highest Access & Retention Urgency</h3>
+          <p>Accounts for the largest share of out-of-school adolescents globally. Solar-powered community hubs and durable reusable kits deliver the highest SDG 12 ROI.</p>
+        </article>
+        <article class="card regional-card">
+          <span class="pill-badge tier-retention">South Asia</span>
+          <h3>The Secondary Transition Cliff</h3>
+          <p>Near-universal primary enrolment often drops 20%+ at secondary level. Circular textbook banks and transition stipends prevent massive material stranding.</p>
+        </article>
+        <article class="card regional-card">
+          <span class="pill-badge tier-benchmark">Nordic & OECD Leaders</span>
+          <h3>Circular EdTech Benchmarks</h3>
+          <p>With LAYS above 12 years and minimal drop-off, focus shifts to repairable hardware leasing, net-zero campuses, and open-source curriculum sharing.</p>
+        </article>
+      </div>
+
+      <article class="card">
+        <div class="card-header">
+          <div>
+            <h3><i class="fa-solid fa-calculator"></i> How the Educational Resource Waste Index (ERWI) Is Computed</h3>
+            <p class="card-subtitle">Combining access, retention, and learning quality into one actionable 0–100 SDG 12 metric</p>
+          </div>
+        </div>
+        <div class="roadmap-grid">
+          <div class="roadmap-phase">
+            <span class="phase-tag">40% Weight · Retention Cliff</span>
+            <h4>Primary-to-Secondary Drop-off</h4>
+            <p>Measures students leaving between primary and secondary school—directly stranding printed textbooks and classroom seats.</p>
+          </div>
+          <div class="roadmap-phase">
+            <span class="phase-tag">35% Weight · Quality Deficit</span>
+            <h4>LAYS Conversion Gap</h4>
+            <p>Flags systems where years spent in school fail to yield proportional Learning-Adjusted Years of School.</p>
+          </div>
+          <div class="roadmap-phase">
+            <span class="phase-tag">25% Weight · Scale & Equity</span>
+            <h4>Out-of-School & Gender Parity</h4>
+            <p>Weights total unreached youth and female exclusion so ministries prioritize highest-volume SDG 12 impact.</p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==========================================
+         TAB 2: COUNTRY DEEP-DIVE
+    =========================================== -->
+    <section id="tab-country" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-country" tabindex="-1" hidden>
+      <article class="card country-header-card">
+        <div class="country-title-row">
+          <div>
+            <h2 id="countryNameHeading" class="editorial-heading-sm">Select a Country</h2>
+            <div class="badge-row">
+              <span id="countryClusterBadge" class="pill-badge">--</span>
+              <span id="countryRiskBadge" class="pill-badge">--</span>
+            </div>
+          </div>
+          <button id="goToSdgBtn" class="btn btn-primary" type="button">
+            <span>View SDG 12 Action Plan</span>
+            <i class="fa-solid fa-arrow-right btn-icon-slide"></i>
+          </button>
+        </div>
+
+        <div class="quick-metrics-grid">
+          <div class="quick-metric">
+            <span class="qm-label">ERWI Score</span>
+            <strong id="qm-erwi" class="qm-value">--</strong>
+          </div>
+          <div class="quick-metric">
+            <span class="qm-label">LAYS (Years)</span>
+            <strong id="qm-lays" class="qm-value">--</strong>
+          </div>
+          <div class="quick-metric">
+            <span class="qm-label">Primary → Secondary Drop</span>
+            <strong id="qm-drop" class="qm-value">--</strong>
+          </div>
+          <div class="quick-metric">
+            <span class="qm-label">Female Share of Out-of-School</span>
+            <strong id="qm-female-oos" class="qm-value">--</strong>
+          </div>
+        </div>
+      </article>
+
+      <div class="charts-grid-2">
+        <article class="card chart-card-clean">
+          <div class="card-header">
+            <div>
+              <h3>Primary-to-Secondary Enrolment & Gender Gap</h3>
+              <p class="card-subtitle">Net enrolment (%) comparing male and female retention cliffs</p>
+            </div>
+          </div>
+          <div id="enrolmentChart" class="chart-box"></div>
+        </article>
+
+        <article class="card chart-card-clean">
+          <div class="card-header">
+            <div>
+              <h3>Out-of-School Youth Trend + 5-Year ML Forecast</h3>
+              <p class="card-subtitle">Historical male/female counts with dashed total 5-year projection</p>
+            </div>
+          </div>
+          <div id="oosForecastChart" class="chart-box"></div>
+        </article>
+      </div>
+
+      <article class="card chart-card-clean">
+        <div class="card-header">
+          <div>
+            <h3>Historical Basic Education Progress & LAYS Checkpoints</h3>
+            <p class="card-subtitle">Share of population with formal education (%) alongside Learning-Adjusted Years</p>
+          </div>
+        </div>
+        <div id="basicEduChart" class="chart-box"></div>
+      </article>
+
+      <article class="card diagnostic-card">
+        <div class="card-header">
+          <div>
+            <h3><i class="fa-solid fa-stethoscope"></i> Automated Benchmark Diagnostic</h3>
+            <p class="card-subtitle">How this country compares against global averages for learning efficiency and retention</p>
+          </div>
+        </div>
+        <p id="countryDiagnosticText" class="bottleneck-text">--</p>
+      </article>
+
+      <div class="regional-grid">
+        <article class="card">
+          <span class="eyebrow">Material Footprint</span>
+          <h3>Stranded Print & Infrastructure</h3>
+          <p>When students exit before secondary completion, single-use workbooks and printed curricula become immediate resource waste—making circular textbook banks essential.</p>
+        </article>
+        <article class="card">
+          <span class="eyebrow">Equity Lens</span>
+          <h3>Gender Parity & Retention</h3>
+          <p>Tracking male vs. female enrolment across both levels exposes where targeted safe-space stipends and reusable kits can unlock the largest secondary retention gains.</p>
+        </article>
+        <article class="card">
+          <span class="eyebrow">Forward Outlook</span>
+          <h3>5-Year ML Trajectory</h3>
+          <p>Our forecast line projects business-as-usual out-of-school counts so policymakers can act proactively rather than reacting after dropouts spike.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         TAB 3: SDG 12 INTERVENTION RECOMMENDER
+    =========================================== -->
+    <section id="tab-sdg12" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-sdg12" tabindex="-1" hidden>
+      <article class="card archetype-banner">
+        <div class="archetype-top">
+          <div>
+            <span class="eyebrow">ML-Assigned SDG 12 Archetype — <span id="sdgCountryLabel">--</span></span>
+            <h2 id="sdgClusterTitle" class="editorial-heading-sm">--</h2>
+          </div>
+          <button id="goToSimBtn" class="btn btn-primary" type="button">
+            <span>Test in What-If Simulator</span>
+            <i class="fa-solid fa-sliders btn-icon-slide"></i>
+          </button>
+        </div>
+        <p id="sdgBottleneckSummary" class="bottleneck-text">--</p>
+      </article>
+
+      <div id="interventionsGrid" class="interventions-grid"></div>
+
+      <article class="card">
+        <div class="card-header">
+          <div>
+            <h3><i class="fa-solid fa-route"></i> Circular Resource Implementation Roadmap</h3>
+            <p class="card-subtitle">Recommended rollout sequence for education ministries and NGO partners</p>
+          </div>
+        </div>
+        <div class="roadmap-grid">
+          <div class="roadmap-phase">
+            <span class="phase-tag">Phase 1 · 0–6 Months</span>
+            <h4>Audit & Pilot Pools</h4>
+            <p>Audit textbook procurement waste in top 10% dropout districts and launch school-level buy-back & reuse pilots.</p>
+          </div>
+          <div class="roadmap-phase">
+            <span class="phase-tag">Phase 2 · 6–18 Months</span>
+            <h4>Scale Reusable Kits</h4>
+            <p>Transition recurring print budgets into durable modular learning kits, offline tablets, and targeted girls' retention stipends.</p>
+          </div>
+          <div class="roadmap-phase">
+            <span class="phase-tag">Phase 3 · 18+ Months</span>
+            <h4>Circular Curriculum</h4>
+            <p>Institutionalize SDG 12 green procurement standards and embed climate & circular-economy literacy nationwide.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <div>
+            <h3><i class="fa-solid fa-scale-balanced"></i> Traditional Linear Model vs. LearnLens Circular SDG 12 Model</h3>
+            <p class="card-subtitle">Why shifting procurement and retention strategy transforms both budgets and carbon footprints</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Dimension</th>
+                <th>Traditional Linear Education</th>
+                <th>LearnLens Circular SDG 12 Approach</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Textbooks & Print</strong></td>
+                <td>Single-use annual reprints; discarded on dropout</td>
+                <td>District circular textbook banks rotated across 4+ cohorts</td>
+              </tr>
+              <tr>
+                <td><strong>Resource Allocation</strong></td>
+                <td>Uniform spending regardless of LAYS or drop-off</td>
+                <td>Data-targeted to high-ERWI districts & secondary transition</td>
+              </tr>
+              <tr>
+                <td><strong>Sustainability Literacy</strong></td>
+                <td>Absent or theoretical-only in low-income regions</td>
+                <td>Hands-on climate & circular-economy modules built into secondary STEM</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="card methodology-card">
+        <h3><i class="fa-solid fa-layer-group"></i> SDG 12 Clustering Methodology (4 Archetype Tiers)</h3>
+        <div class="tiers-legend-grid">
+          <div class="tier-item">
+            <span class="pill-badge tier-access">Access Deficit</span>
+            <p>High out-of-school volume and low baseline enrolment. Focuses on low-footprint community hubs and climate-literacy basics.</p>
+          </div>
+          <div class="tier-item">
+            <span class="pill-badge tier-retention">Retention Cliff</span>
+            <p>Strong primary access but sharp secondary drop-off. Focuses on secondary retention incentives and circular textbook buy-back.</p>
+          </div>
+          <div class="tier-item">
+            <span class="pill-badge tier-quality">Quality Deficit</span>
+            <p>High enrolment but low LAYS conversion. Focuses on reusable modular learning kits and teacher upskilling over bulk printing.</p>
+          </div>
+          <div class="tier-item">
+            <span class="pill-badge tier-benchmark">Benchmark Leader</span>
+            <p>High LAYS and high retention. Focuses on circular-economy curricula, digital lifecycle management, and peer-model sharing.</p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==========================================
+         TAB 4: "WHAT-IF" IMPACT SIMULATOR
+    =========================================== -->
+    <section id="tab-simulator" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-simulator" tabindex="-1" hidden>
+      <div class="simulator-layout">
+        <article class="card sim-controls-card">
+          <h2><i class="fa-solid fa-sliders"></i> Policy Simulation Controls</h2>
+          <p class="card-subtitle">Adjust circular education levers for <strong id="simCountryName">--</strong> to project SDG 12 resource savings.</p>
+
+          <!-- 1-Click Scenario Presets -->
+          <div class="preset-row">
+            <button type="button" class="btn btn-ghost preset-btn" data-ret="10" data-reu="25">Pilot (10% / 25%)</button>
+            <button type="button" class="btn btn-ghost preset-btn" data-ret="25" data-reu="60">Balanced (25% / 60%)</button>
+            <button type="button" class="btn btn-ghost preset-btn" data-ret="45" data-reu="90">SDG Sprint (45% / 90%)</button>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-header">
+              <label for="retentionSlider">Reduce Primary-to-Secondary Drop-off</label>
+              <span id="retentionVal" class="slider-readout">15%</span>
+            </div>
+            <input type="range" id="retentionSlider" min="0" max="50" step="1" value="15" />
+            <div class="slider-ticks"><span>0%</span><span>25%</span><span>50%</span></div>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-header">
+              <label for="reusableSlider">Shift to Reusable / Circular Learning Materials</label>
+              <span id="reusableVal" class="slider-readout">40%</span>
+            </div>
+            <input type="range" id="reusableSlider" min="0" max="100" step="5" value="40" />
+            <div class="slider-ticks"><span>0%</span><span>50%</span><span>100%</span></div>
+          </div>
+
+          <button id="runSimBtn" class="btn btn-primary btn-full" type="button">
+            <i class="fa-solid fa-play"></i> Run Simulation
+          </button>
+          <p class="sim-note">Sliders auto-simulate smoothly against the country's latest baseline profile.</p>
+        </article>
+
+        <div class="sim-results-col">
+          <div class="sim-cards-grid">
+            <article class="sim-metric-card">
+              <span class="sm-label">ERWI Score (Lower is Better)</span>
+              <div class="sm-compare">
+                <span id="sim-erwi-base" class="sm-base">--</span>
+                <span class="sm-arrow">→</span>
+                <strong id="sim-erwi-proj" class="sm-proj">--</strong>
+              </div>
+              <span id="sim-erwi-delta" class="delta-badge">--</span>
+            </article>
+
+            <article class="sim-metric-card">
+              <span class="sm-label">Projected LAYS (Years)</span>
+              <div class="sm-compare">
+                <span id="sim-lays-base" class="sm-base">--</span>
+                <span class="sm-arrow">→</span>
+                <strong id="sim-lays-proj" class="sm-proj">--</strong>
+              </div>
+              <span id="sim-lays-delta" class="delta-badge">--</span>
+            </article>
+
+            <article class="sim-metric-card">
+              <span class="sm-label">Secondary Enrolment</span>
+              <div class="sm-compare">
+                <span id="sim-sec-base" class="sm-base">--</span>
+                <span class="sm-arrow">→</span>
+                <strong id="sim-sec-proj" class="sm-proj">--</strong>
+              </div>
+              <span id="sim-sec-delta" class="delta-badge">--</span>
+            </article>
+
+            <article class="sim-metric-card">
+              <span class="sm-label">Students Retained / Waste Cut</span>
+              <div class="sm-compare">
+                <strong id="sim-students-retained" class="sm-proj">--</strong>
+              </div>
+              <span id="sim-waste-reduction" class="delta-badge">--</span>
+            </article>
+          </div>
+
+          <article class="card chart-card-clean">
+            <h3>Baseline vs. Projected Efficiency</h3>
+            <div id="simComparisonChart" class="chart-box sim-chart-box"></div>
+          </article>
+
+          <article class="callout-box">
+            <div class="callout-title"><i class="fa-solid fa-earth-asia"></i> SDG 12 Environmental & Material Savings</div>
+            <p id="simCo2Note">--</p>
+          </article>
+        </div>
+      </div>
+
+      <article class="card">
+        <div class="card-header">
+          <div>
+            <h3><i class="fa-solid fa-gears"></i> Simulation Model Assumptions</h3>
+            <p class="card-subtitle">Transparent methodology behind projected LAYS, students retained, and CO₂e savings</p>
+          </div>
+        </div>
+        <div class="roadmap-grid">
+          <div class="roadmap-phase">
+            <span class="phase-tag">Retention Lever</span>
+            <h4>Secondary Completion Gain</h4>
+            <p>Cutting primary-to-secondary drop-off lifts net secondary enrolment and increases projected LAYS proportionally to retained cohorts.</p>
+          </div>
+          <div class="roadmap-phase">
+            <span class="phase-tag">Circular Lever</span>
+            <h4>Reusable Learning Kits</h4>
+            <p>Shifting print budgets to durable multi-cohort textbooks and shared offline devices directly cuts annual paper tonnage and embodied CO₂e.</p>
+          </div>
+          <div class="roadmap-phase">
+            <span class="phase-tag">Composite Output</span>
+            <h4>Real-Time ERWI Drop</h4>
+            <p>Both levers combine to lower the country's ERWI score, showing policymakers the exact efficiency ROI before committing funds.</p>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <nav class="section-dots" id="sectionDots" aria-label="Page sections"></nav>
+
+  <button id="backToTop" class="back-to-top" type="button" aria-label="Back to top" title="Back to top">
+    <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <!-- Minimal Copyright Footer (All Pages) -->
+  <footer class="site-footer-minimal">
+    <span>© 2026 Krimsi Shah and Trishit Shah ♡</span>
+  </footer>
+
+  <!-- Scripts: mock_data.js must load before app.js -->
+  <script src="mock_data.js"></script>
+  <script src="app.js"></script>
+  <script src="interaction.js"></script>
+  <script src="gallery.js"></script>
+</body>
+</html>

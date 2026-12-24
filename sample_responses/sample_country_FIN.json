@@ -1,0 +1,669 @@
+{
+  "profile": {
+    "code": "FIN",
+    "entity": "Finland",
+    "erwi_score": 13.5,
+    "lays": 11.7,
+    "primary_enrolment": 98.6,
+    "secondary_enrolment": 96.1,
+    "primary_to_secondary_drop": 2.5,
+    "total_out_of_school": 11564,
+    "gender_parity_gap": 0.6,
+    "cluster_tier": "Benchmark Leader",
+    "risk_level": "Low",
+    "basic_edu_share_pct": 100.0,
+    "female_out_of_school_share": 53.0,
+    "female_oos_share": 53.0
+  },
+  "history": {
+    "basic_edu": [
+      {
+        "year": 2015,
+        "with_edu": 100.0,
+        "no_edu": 0.0
+      },
+      {
+        "year": 2020,
+        "with_edu": 100.0,
+        "no_edu": 0.0
+      }
+    ],
+    "enrolment": [
+      {
+        "year": 1820,
+        "primary_male": 1.2,
+        "primary_female": 1.2,
+        "secondary_male": 0.0,
+        "secondary_female": 0.0
+      },
+      {
+        "year": 1825,
+        "primary_male": 1.5,
+        "primary_female": 1.5,
+        "secondary_male": 0.0,
+        "secondary_female": 0.0
+      },
+      {
+        "year": 1830,
+        "primary_male": 1.8,
+        "primary_female": 1.8,
+        "secondary_male": 0.0,
+        "secondary_female": 0.0
+      },
+      {
+        "year": 1835,
+        "primary_male": 2.2,
+        "primary_female": 2.2,
+        "secondary_male": 0.1,
+        "secondary_female": 0.1
+      },
+      {
+        "year": 1840,
+        "primary_male": 2.7,
+        "primary_female": 2.7,
+        "secondary_male": 0.1,
+        "secondary_female": 0.1
+      },
+      {
+        "year": 1845,
+        "primary_male": 3.2,
+        "primary_female": 3.3,
+        "secondary_male": 0.1,
+        "secondary_female": 0.1
+      },
+      {
+        "year": 1850,
+        "primary_male": 3.9,
+        "primary_female": 4.1,
+        "secondary_male": 0.1,
+        "secondary_female": 0.1
+      },
+      {
+        "year": 1855,
+        "primary_male": 4.8,
+        "primary_female": 4.9,
+        "secondary_male": 0.1,
+        "secondary_female": 0.1
+      },
+      {
+        "year": 1860,
+        "primary_male": 5.9,
+        "primary_female": 6.0,
+        "secondary_male": 0.2,
+        "secondary_female": 0.2
+      },
+      {
+        "year": 1865,
+        "primary_male": 7.2,
+        "primary_female": 7.3,
+        "secondary_male": 0.2,
+        "secondary_female": 0.2
+      },
+      {
+        "year": 1870,
+        "primary_male": 8.7,
+        "primary_female": 8.8,
+        "secondary_male": 0.3,
+        "secondary_female": 0.3
+      },
+      {
+        "year": 1875,
+        "primary_male": 10.6,
+        "primary_female": 10.6,
+        "secondary_male": 0.4,
+        "secondary_female": 0.4
+      },
+      {
+        "year": 1880,
+        "primary_male": 14.4,
+        "primary_female": 17.6,
+        "secondary_male": 0.5,
+        "secondary_female": 0.5
+      },
+      {
+        "year": 1885,
+        "primary_male": 15.0,
+        "primary_female": 24.8,
+        "secondary_male": 0.7,
+        "secondary_female": 0.7
+      },
+      {
+        "year": 1890,
+        "primary_male": 29.8,
+        "primary_female": 21.1,
+        "secondary_male": 0.9,
+        "secondary_female": 0.9
+      },
+      {
+        "year": 1895,
+        "primary_male": 43.7,
+        "primary_female": 29.5,
+        "secondary_male": 1.2,
+        "secondary_female": 1.1
+      },
+      {
+        "year": 1900,
+        "primary_male": 55.2,
+        "primary_female": 37.9,
+        "secondary_male": 1.5,
+        "secondary_female": 1.4
+      },
+      {
+        "year": 1905,
+        "primary_male": 63.1,
+        "primary_female": 46.4,
+        "secondary_male": 2.0,
+        "secondary_female": 1.7
+      },
+      {
+        "year": 1910,
+        "primary_male": 78.8,
+        "primary_female": 50.7,
+        "secondary_male": 2.6,
+        "secondary_female": 2.2
+      },
+      {
+        "year": 1915,
+        "primary_male": 100.0,
+        "primary_female": 56.9,
+        "secondary_male": 2.9,
+        "secondary_female": 3.3
+      },
+      {
+        "year": 1920,
+        "primary_male": 100.0,
+        "primary_female": 63.0,
+        "secondary_male": 3.6,
+        "secondary_female": 4.2
+      },
+      {
+        "year": 1925,
+        "primary_male": 100.0,
+        "primary_female": 69.2,
+        "secondary_male": 4.6,
+        "secondary_female": 5.4
+      },
+      {
+        "year": 1930,
+        "primary_male": 100.0,
+        "primary_female": 75.3,
+        "secondary_male": 5.9,
+        "secondary_female": 6.8
+      },
+      {
+        "year": 1935,
+        "primary_male": 100.0,
+        "primary_female": 81.5,
+        "secondary_male": 7.5,
+        "secondary_female": 8.6
+      },
+      {
+        "year": 1940,
+        "primary_male": 100.0,
+        "primary_female": 87.7,
+        "secondary_male": 9.5,
+        "secondary_female": 10.9
+      },
+      {
+        "year": 1945,
+        "primary_male": 100.0,
+        "primary_female": 93.8,
+        "secondary_male": 11.9,
+        "secondary_female": 13.6
+      },
+      {
+        "year": 1950,
+        "primary_male": 100.0,
+        "primary_female": 100.0,
+        "secondary_male": 14.8,
+        "secondary_female": 16.9
+      },
+      {
+        "year": 1955,
+        "primary_male": 100.0,
+        "primary_female": 100.0,
+        "secondary_male": 19.6,
+        "secondary_female": 22.4
+      },
+      {
+        "year": 1960,
+        "primary_male": 98.9,
+        "primary_female": 95.0,
+        "secondary_male": 44.8,
+        "secondary_female": 58.5
+      },
+      {
+        "year": 1965,
+        "primary_male": 84.3,
+        "primary_female": 100.0,
+        "secondary_male": 47.5,
+        "secondary_female": 58.5
+      },
+      {
+        "year": 1970,
+        "primary_male": 100.0,
+        "primary_female": 79.0,
+        "secondary_male": 63.9,
+        "secondary_female": 78.5
+      },
+      {
+        "year": 1975,
+        "primary_male": 100.0,
+        "primary_female": 88.0,
+        "secondary_male": 77.5,
+        "secondary_female": 63.6
+      },
+      {
+        "year": 1980,
+        "primary_male": 100.0,
+        "primary_female": 83.0,
+        "secondary_male": 85.2,
+        "secondary_female": 70.3
+      },
+      {
+        "year": 1991,
+        "primary_male": null,
+        "primary_female": null,
+        "secondary_male": 92.1,
+        "secondary_female": 93.8
+      },
+      {
+        "year": 1993,
+        "primary_male": 98.8,
+        "primary_female": 98.7,
+        "secondary_male": 93.6,
+        "secondary_female": 95.9
+      },
+      {
+        "year": 1994,
+        "primary_male": 98.6,
+        "primary_female": 98.7,
+        "secondary_male": 93.9,
+        "secondary_female": 95.4
+      },
+      {
+        "year": 1995,
+        "primary_male": 98.3,
+        "primary_female": 98.4,
+        "secondary_male": 91.4,
+        "secondary_female": 93.1
+      },
+      {
+        "year": 1996,
+        "primary_male": 98.1,
+        "primary_female": 98.7,
+        "secondary_male": 91.4,
+        "secondary_female": 93.6
+      },
+      {
+        "year": 1997,
+        "primary_male": 98.6,
+        "primary_female": 98.8,
+        "secondary_male": 92.6,
+        "secondary_female": 93.8
+      },
+      {
+        "year": 1998,
+        "primary_male": 99.5,
+        "primary_female": 99.3,
+        "secondary_male": 95.7,
+        "secondary_female": 98.8
+      },
+      {
+        "year": 1999,
+        "primary_male": null,
+        "primary_female": null,
+        "secondary_male": 94.1,
+        "secondary_female": 94.9
+      },
+      {
+        "year": 2000,
+        "primary_male": null,
+        "primary_female": null,
+        "secondary_male": 93.7,
+        "secondary_female": 95.3
+      },
+      {
+        "year": 2001,
+        "primary_male": null,
+        "primary_female": null,
+        "secondary_male": 93.4,
+        "secondary_female": 95.0
+      },
+      {
+        "year": 2002,
+        "primary_male": 99.3,
+        "primary_female": 99.2,
+        "secondary_male": 93.7,
+        "secondary_female": 95.2
+      },
+      {
+        "year": 2003,
+        "primary_male": 98.6,
+        "primary_female": 98.4,
+        "secondary_male": 94.5,
+        "secondary_female": 95.4
+      },
+      {
+        "year": 2004,
+        "primary_male": 97.7,
+        "primary_female": 97.4,
+        "secondary_male": 94.9,
+        "secondary_female": 95.4
+      },
+      {
+        "year": 2005,
+        "primary_male": 97.2,
+        "primary_female": 97.2,
+        "secondary_male": 95.5,
+        "secondary_female": 96.1
+      },
+      {
+        "year": 2006,
+        "primary_male": 96.5,
+        "primary_female": 96.8,
+        "secondary_male": 96.1,
+        "secondary_female": 96.4
+      },
+      {
+        "year": 2007,
+        "primary_male": 97.1,
+        "primary_female": 97.4,
+        "secondary_male": 95.5,
+        "secondary_female": 96.1
+      },
+      {
+        "year": 2008,
+        "primary_male": 97.7,
+        "primary_female": 97.7,
+        "secondary_male": 94.6,
+        "secondary_female": 95.4
+      },
+      {
+        "year": 2009,
+        "primary_male": 97.9,
+        "primary_female": 97.9,
+        "secondary_male": 93.8,
+        "secondary_female": 94.7
+      },
+      {
+        "year": 2010,
+        "primary_male": 98.2,
+        "primary_female": 98.2,
+        "secondary_male": 93.5,
+        "secondary_female": 94.3
+      },
+      {
+        "year": 2011,
+        "primary_male": 98.5,
+        "primary_female": 98.4,
+        "secondary_male": 93.2,
+        "secondary_female": 93.8
+      },
+      {
+        "year": 2012,
+        "primary_male": 99.1,
+        "primary_female": 99.0,
+        "secondary_male": 92.5,
+        "secondary_female": 93.2
+      },
+      {
+        "year": 2013,
+        "primary_male": 99.0,
+        "primary_female": 99.1,
+        "secondary_male": 94.1,
+        "secondary_female": 94.9
+      },
+      {
+        "year": 2014,
+        "primary_male": 99.2,
+        "primary_female": 99.5,
+        "secondary_male": 94.3,
+        "secondary_female": 94.9
+      },
+      {
+        "year": 2015,
+        "primary_male": 99.1,
+        "primary_female": 99.2,
+        "secondary_male": 94.9,
+        "secondary_female": 95.7
+      },
+      {
+        "year": 2016,
+        "primary_male": 99.0,
+        "primary_female": 99.1,
+        "secondary_male": 95.6,
+        "secondary_female": 96.3
+      },
+      {
+        "year": 2017,
+        "primary_male": 98.5,
+        "primary_female": 98.8,
+        "secondary_male": 95.8,
+        "secondary_female": 96.4
+      }
+    ],
+    "out_of_school": [
+      {
+        "year": 1998,
+        "male": 16620,
+        "female": 10519,
+        "total": 27139
+      },
+      {
+        "year": 1999,
+        "male": 11037,
+        "female": 9665,
+        "total": 20702
+      },
+      {
+        "year": 2000,
+        "male": 11622,
+        "female": 9360,
+        "total": 20982
+      },
+      {
+        "year": 2001,
+        "male": 10300,
+        "female": 8217,
+        "total": 18517
+      },
+      {
+        "year": 2002,
+        "male": 10375,
+        "female": 8559,
+        "total": 18934
+      },
+      {
+        "year": 2003,
+        "male": 9661,
+        "female": 9420,
+        "total": 19081
+      },
+      {
+        "year": 2004,
+        "male": 12735,
+        "female": 13212,
+        "total": 25947
+      },
+      {
+        "year": 2005,
+        "male": 11568,
+        "female": 11700,
+        "total": 23268
+      },
+      {
+        "year": 2006,
+        "male": 11272,
+        "female": 11145,
+        "total": 22417
+      },
+      {
+        "year": 2007,
+        "male": 10286,
+        "female": 9673,
+        "total": 19959
+      },
+      {
+        "year": 2008,
+        "male": 11288,
+        "female": 10730,
+        "total": 22018
+      },
+      {
+        "year": 2009,
+        "male": 12460,
+        "female": 11667,
+        "total": 24127
+      },
+      {
+        "year": 2010,
+        "male": 12508,
+        "female": 11956,
+        "total": 24464
+      },
+      {
+        "year": 2011,
+        "male": 12401,
+        "female": 12371,
+        "total": 24772
+      },
+      {
+        "year": 2012,
+        "male": 12349,
+        "female": 12341,
+        "total": 24690
+      },
+      {
+        "year": 2013,
+        "male": 9350,
+        "female": 8813,
+        "total": 18163
+      },
+      {
+        "year": 2014,
+        "male": 8541,
+        "female": 7862,
+        "total": 16403
+      },
+      {
+        "year": 2015,
+        "male": 7256,
+        "female": 6680,
+        "total": 13936
+      },
+      {
+        "year": 2016,
+        "male": 6299,
+        "female": 5625,
+        "total": 11924
+      },
+      {
+        "year": 2017,
+        "male": 6489,
+        "female": 6102,
+        "total": 12591
+      },
+      {
+        "year": 2018,
+        "male": 5430,
+        "female": 6134,
+        "total": 11564
+      }
+    ],
+    "lays": [
+      {
+        "year": 2010,
+        "value": 12.2
+      },
+      {
+        "year": 2017,
+        "value": 12.1
+      },
+      {
+        "year": 2018,
+        "value": 12.0
+      },
+      {
+        "year": 2020,
+        "value": 11.7
+      }
+    ]
+  },
+  "forecast": {
+    "secondary_enrolment": [
+      {
+        "year": 2018,
+        "predicted": 95.0
+      },
+      {
+        "year": 2019,
+        "predicted": 95.0
+      },
+      {
+        "year": 2020,
+        "predicted": 95.0
+      },
+      {
+        "year": 2021,
+        "predicted": 95.0
+      },
+      {
+        "year": 2022,
+        "predicted": 95.0
+      }
+    ],
+    "out_of_school": [
+      {
+        "year": 2019,
+        "predicted": 15094
+      },
+      {
+        "year": 2020,
+        "predicted": 14636
+      },
+      {
+        "year": 2021,
+        "predicted": 14179
+      },
+      {
+        "year": 2022,
+        "predicted": 13721
+      },
+      {
+        "year": 2023,
+        "predicted": 13263
+      }
+    ]
+  },
+  "sdg12_plan": {
+    "cluster_tier": "Benchmark Leader",
+    "bottleneck_summary": "Finland demonstrates high educational productivity with 11.7 LAYS and low secondary attrition (2.5%). Its strategic SDG 12 focus centers on leading cradle-to-cradle zero-waste procurement and institutional hardware circularity.",
+    "interventions": [
+      {
+        "title": "100% Circular Procurement Standards for Educational Supply",
+        "description": "Mandate cradle-to-cradle certification for all school furniture, digital hardware, and learning materials across public tenders.",
+        "target_impact": "Diverts 95% of public educational procurement waste away from landfills.",
+        "material_strategy": "Take-back agreements with suppliers, recycled post-consumer plastics, and certified sustainable timber.",
+        "sdg12_benefit": "Establishes a global benchmark for zero-waste institutional schooling (SDG 12.7).",
+        "priority": "High"
+      },
+      {
+        "title": "Student-Led Material Circularity & E-Waste Labs",
+        "description": "Integrate hands-on refurbishment and repair labs into secondary curriculum where students repair laptops and school apparatus.",
+        "target_impact": "Extends school IT hardware lifecycle from 3 to 6+ years while teaching practical sustainability skills.",
+        "material_strategy": "Right-to-repair modular computing kits and standardized replacement component banks.",
+        "sdg12_benefit": "Reduces institutional e-waste by 60% and reinforces responsible consumption behaviors.",
+        "priority": "Medium"
+      },
+      {
+        "title": "Cross-Border Resource Sharing & OER Knowledge Exchange",
+        "description": "Export open-source high-quality curricular frameworks and digital open education assets to peer nations experiencing quality deficits.",
+        "target_impact": "Multiplies global impact of validated learning assets without material production costs.",
+        "material_strategy": "100% digital CC-BY licensed content, zero physical shipping footprint.",
+        "sdg12_benefit": "Maximizes human knowledge consumption efficiency while zeroing out resource extraction.",
+        "priority": "Low"
+      }
+    ]
+  }
+}

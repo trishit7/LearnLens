@@ -1,0 +1,58 @@
+{
+  "version": 2,
+  "functions": {
+    "api/index.py": {
+      "includeFiles": "processed/**"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/index.py?_vpath=$1"
+    },
+    {
+      "source": "/healthz",
+      "destination": "/api/index.py?_vpath=healthz"
+    },
+    {
+      "source": "/docs",
+      "destination": "/api/index.py?_vpath=docs"
+    },
+    {
+      "source": "/openapi.json",
+      "destination": "/api/index.py?_vpath=openapi.json"
+    },
+    {
+      "source": "/images/(.*)",
+      "destination": "/frontend/images/$1"
+    },
+    {
+      "source": "/style.css",
+      "destination": "/frontend/style.css"
+    },
+    {
+      "source": "/app.js",
+      "destination": "/frontend/app.js"
+    },
+    {
+      "source": "/interaction.js",
+      "destination": "/frontend/interaction.js"
+    },
+    {
+      "source": "/gallery.js",
+      "destination": "/frontend/gallery.js"
+    },
+    {
+      "source": "/mock_data.js",
+      "destination": "/frontend/mock_data.js"
+    },
+    {
+      "source": "/frontend/(.*)",
+      "destination": "/frontend/$1"
+    },
+    {
+      "source": "/",
+      "destination": "/frontend/index.html"
+    }
+  ]
+}

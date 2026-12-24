@@ -1,0 +1,818 @@
+[
+  {
+    "code": "AFG",
+    "entity": "Afghanistan"
+  },
+  {
+    "code": "ALB",
+    "entity": "Albania"
+  },
+  {
+    "code": "DZA",
+    "entity": "Algeria"
+  },
+  {
+    "code": "AGO",
+    "entity": "Angola"
+  },
+  {
+    "code": "ATG",
+    "entity": "Antigua and Barbuda"
+  },
+  {
+    "code": "ARG",
+    "entity": "Argentina"
+  },
+  {
+    "code": "ARM",
+    "entity": "Armenia"
+  },
+  {
+    "code": "ABW",
+    "entity": "Aruba"
+  },
+  {
+    "code": "AUS",
+    "entity": "Australia"
+  },
+  {
+    "code": "AUT",
+    "entity": "Austria"
+  },
+  {
+    "code": "AZE",
+    "entity": "Azerbaijan"
+  },
+  {
+    "code": "BHS",
+    "entity": "Bahamas"
+  },
+  {
+    "code": "BHR",
+    "entity": "Bahrain"
+  },
+  {
+    "code": "BGD",
+    "entity": "Bangladesh"
+  },
+  {
+    "code": "BRB",
+    "entity": "Barbados"
+  },
+  {
+    "code": "BLR",
+    "entity": "Belarus"
+  },
+  {
+    "code": "BEL",
+    "entity": "Belgium"
+  },
+  {
+    "code": "BLZ",
+    "entity": "Belize"
+  },
+  {
+    "code": "BEN",
+    "entity": "Benin"
+  },
+  {
+    "code": "BMU",
+    "entity": "Bermuda"
+  },
+  {
+    "code": "BTN",
+    "entity": "Bhutan"
+  },
+  {
+    "code": "BOL",
+    "entity": "Bolivia"
+  },
+  {
+    "code": "BIH",
+    "entity": "Bosnia and Herzegovina"
+  },
+  {
+    "code": "BWA",
+    "entity": "Botswana"
+  },
+  {
+    "code": "BRA",
+    "entity": "Brazil"
+  },
+  {
+    "code": "VGB",
+    "entity": "British Virgin Islands"
+  },
+  {
+    "code": "BRN",
+    "entity": "Brunei"
+  },
+  {
+    "code": "BGR",
+    "entity": "Bulgaria"
+  },
+  {
+    "code": "BFA",
+    "entity": "Burkina Faso"
+  },
+  {
+    "code": "BDI",
+    "entity": "Burundi"
+  },
+  {
+    "code": "KHM",
+    "entity": "Cambodia"
+  },
+  {
+    "code": "CMR",
+    "entity": "Cameroon"
+  },
+  {
+    "code": "CAN",
+    "entity": "Canada"
+  },
+  {
+    "code": "CPV",
+    "entity": "Cape Verde"
+  },
+  {
+    "code": "CYM",
+    "entity": "Cayman Islands"
+  },
+  {
+    "code": "CAF",
+    "entity": "Central African Republic"
+  },
+  {
+    "code": "TCD",
+    "entity": "Chad"
+  },
+  {
+    "code": "CHL",
+    "entity": "Chile"
+  },
+  {
+    "code": "CHN",
+    "entity": "China"
+  },
+  {
+    "code": "COL",
+    "entity": "Colombia"
+  },
+  {
+    "code": "COM",
+    "entity": "Comoros"
+  },
+  {
+    "code": "COG",
+    "entity": "Congo"
+  },
+  {
+    "code": "CRI",
+    "entity": "Costa Rica"
+  },
+  {
+    "code": "CIV",
+    "entity": "Cote d'Ivoire"
+  },
+  {
+    "code": "HRV",
+    "entity": "Croatia"
+  },
+  {
+    "code": "CUB",
+    "entity": "Cuba"
+  },
+  {
+    "code": "CUW",
+    "entity": "Curacao"
+  },
+  {
+    "code": "CYP",
+    "entity": "Cyprus"
+  },
+  {
+    "code": "CZE",
+    "entity": "Czechia"
+  },
+  {
+    "code": "COD",
+    "entity": "Democratic Republic of Congo"
+  },
+  {
+    "code": "DNK",
+    "entity": "Denmark"
+  },
+  {
+    "code": "DJI",
+    "entity": "Djibouti"
+  },
+  {
+    "code": "DMA",
+    "entity": "Dominica"
+  },
+  {
+    "code": "DOM",
+    "entity": "Dominican Republic"
+  },
+  {
+    "code": "TLS",
+    "entity": "East Timor"
+  },
+  {
+    "code": "ECU",
+    "entity": "Ecuador"
+  },
+  {
+    "code": "EGY",
+    "entity": "Egypt"
+  },
+  {
+    "code": "SLV",
+    "entity": "El Salvador"
+  },
+  {
+    "code": "GNQ",
+    "entity": "Equatorial Guinea"
+  },
+  {
+    "code": "ERI",
+    "entity": "Eritrea"
+  },
+  {
+    "code": "EST",
+    "entity": "Estonia"
+  },
+  {
+    "code": "SWZ",
+    "entity": "Eswatini"
+  },
+  {
+    "code": "ETH",
+    "entity": "Ethiopia"
+  },
+  {
+    "code": "FJI",
+    "entity": "Fiji"
+  },
+  {
+    "code": "FIN",
+    "entity": "Finland"
+  },
+  {
+    "code": "FRA",
+    "entity": "France"
+  },
+  {
+    "code": "PYF",
+    "entity": "French Polynesia"
+  },
+  {
+    "code": "GAB",
+    "entity": "Gabon"
+  },
+  {
+    "code": "GMB",
+    "entity": "Gambia"
+  },
+  {
+    "code": "GEO",
+    "entity": "Georgia"
+  },
+  {
+    "code": "DEU",
+    "entity": "Germany"
+  },
+  {
+    "code": "GHA",
+    "entity": "Ghana"
+  },
+  {
+    "code": "GIB",
+    "entity": "Gibraltar"
+  },
+  {
+    "code": "GRC",
+    "entity": "Greece"
+  },
+  {
+    "code": "GRD",
+    "entity": "Grenada"
+  },
+  {
+    "code": "GTM",
+    "entity": "Guatemala"
+  },
+  {
+    "code": "GIN",
+    "entity": "Guinea"
+  },
+  {
+    "code": "GNB",
+    "entity": "Guinea-Bissau"
+  },
+  {
+    "code": "GUY",
+    "entity": "Guyana"
+  },
+  {
+    "code": "HTI",
+    "entity": "Haiti"
+  },
+  {
+    "code": "HND",
+    "entity": "Honduras"
+  },
+  {
+    "code": "HKG",
+    "entity": "Hong Kong"
+  },
+  {
+    "code": "HUN",
+    "entity": "Hungary"
+  },
+  {
+    "code": "ISL",
+    "entity": "Iceland"
+  },
+  {
+    "code": "IND",
+    "entity": "India"
+  },
+  {
+    "code": "IDN",
+    "entity": "Indonesia"
+  },
+  {
+    "code": "IRN",
+    "entity": "Iran"
+  },
+  {
+    "code": "IRQ",
+    "entity": "Iraq"
+  },
+  {
+    "code": "IRL",
+    "entity": "Ireland"
+  },
+  {
+    "code": "ISR",
+    "entity": "Israel"
+  },
+  {
+    "code": "ITA",
+    "entity": "Italy"
+  },
+  {
+    "code": "JAM",
+    "entity": "Jamaica"
+  },
+  {
+    "code": "JPN",
+    "entity": "Japan"
+  },
+  {
+    "code": "JOR",
+    "entity": "Jordan"
+  },
+  {
+    "code": "KAZ",
+    "entity": "Kazakhstan"
+  },
+  {
+    "code": "KEN",
+    "entity": "Kenya"
+  },
+  {
+    "code": "KIR",
+    "entity": "Kiribati"
+  },
+  {
+    "code": "KWT",
+    "entity": "Kuwait"
+  },
+  {
+    "code": "KGZ",
+    "entity": "Kyrgyzstan"
+  },
+  {
+    "code": "LAO",
+    "entity": "Laos"
+  },
+  {
+    "code": "LVA",
+    "entity": "Latvia"
+  },
+  {
+    "code": "LBN",
+    "entity": "Lebanon"
+  },
+  {
+    "code": "LSO",
+    "entity": "Lesotho"
+  },
+  {
+    "code": "LBR",
+    "entity": "Liberia"
+  },
+  {
+    "code": "LIE",
+    "entity": "Liechtenstein"
+  },
+  {
+    "code": "LTU",
+    "entity": "Lithuania"
+  },
+  {
+    "code": "LUX",
+    "entity": "Luxembourg"
+  },
+  {
+    "code": "MAC",
+    "entity": "Macao"
+  },
+  {
+    "code": "MDG",
+    "entity": "Madagascar"
+  },
+  {
+    "code": "MWI",
+    "entity": "Malawi"
+  },
+  {
+    "code": "MYS",
+    "entity": "Malaysia"
+  },
+  {
+    "code": "MDV",
+    "entity": "Maldives"
+  },
+  {
+    "code": "MLI",
+    "entity": "Mali"
+  },
+  {
+    "code": "MLT",
+    "entity": "Malta"
+  },
+  {
+    "code": "MHL",
+    "entity": "Marshall Islands"
+  },
+  {
+    "code": "MRT",
+    "entity": "Mauritania"
+  },
+  {
+    "code": "MUS",
+    "entity": "Mauritius"
+  },
+  {
+    "code": "MEX",
+    "entity": "Mexico"
+  },
+  {
+    "code": "FSM",
+    "entity": "Micronesia (country)"
+  },
+  {
+    "code": "MDA",
+    "entity": "Moldova"
+  },
+  {
+    "code": "MNG",
+    "entity": "Mongolia"
+  },
+  {
+    "code": "MNE",
+    "entity": "Montenegro"
+  },
+  {
+    "code": "MAR",
+    "entity": "Morocco"
+  },
+  {
+    "code": "MOZ",
+    "entity": "Mozambique"
+  },
+  {
+    "code": "MMR",
+    "entity": "Myanmar"
+  },
+  {
+    "code": "NAM",
+    "entity": "Namibia"
+  },
+  {
+    "code": "NRU",
+    "entity": "Nauru"
+  },
+  {
+    "code": "NPL",
+    "entity": "Nepal"
+  },
+  {
+    "code": "NLD",
+    "entity": "Netherlands"
+  },
+  {
+    "code": "NCL",
+    "entity": "New Caledonia"
+  },
+  {
+    "code": "NZL",
+    "entity": "New Zealand"
+  },
+  {
+    "code": "NIC",
+    "entity": "Nicaragua"
+  },
+  {
+    "code": "NER",
+    "entity": "Niger"
+  },
+  {
+    "code": "NGA",
+    "entity": "Nigeria"
+  },
+  {
+    "code": "PRK",
+    "entity": "North Korea"
+  },
+  {
+    "code": "MKD",
+    "entity": "North Macedonia"
+  },
+  {
+    "code": "NOR",
+    "entity": "Norway"
+  },
+  {
+    "code": "OMN",
+    "entity": "Oman"
+  },
+  {
+    "code": "PAK",
+    "entity": "Pakistan"
+  },
+  {
+    "code": "PLW",
+    "entity": "Palau"
+  },
+  {
+    "code": "PSE",
+    "entity": "Palestine"
+  },
+  {
+    "code": "PAN",
+    "entity": "Panama"
+  },
+  {
+    "code": "PNG",
+    "entity": "Papua New Guinea"
+  },
+  {
+    "code": "PRY",
+    "entity": "Paraguay"
+  },
+  {
+    "code": "PER",
+    "entity": "Peru"
+  },
+  {
+    "code": "PHL",
+    "entity": "Philippines"
+  },
+  {
+    "code": "POL",
+    "entity": "Poland"
+  },
+  {
+    "code": "PRT",
+    "entity": "Portugal"
+  },
+  {
+    "code": "PRI",
+    "entity": "Puerto Rico"
+  },
+  {
+    "code": "QAT",
+    "entity": "Qatar"
+  },
+  {
+    "code": "ROU",
+    "entity": "Romania"
+  },
+  {
+    "code": "RUS",
+    "entity": "Russia"
+  },
+  {
+    "code": "RWA",
+    "entity": "Rwanda"
+  },
+  {
+    "code": "KNA",
+    "entity": "Saint Kitts and Nevis"
+  },
+  {
+    "code": "LCA",
+    "entity": "Saint Lucia"
+  },
+  {
+    "code": "VCT",
+    "entity": "Saint Vincent and the Grenadines"
+  },
+  {
+    "code": "WSM",
+    "entity": "Samoa"
+  },
+  {
+    "code": "SMR",
+    "entity": "San Marino"
+  },
+  {
+    "code": "STP",
+    "entity": "Sao Tome and Principe"
+  },
+  {
+    "code": "SAU",
+    "entity": "Saudi Arabia"
+  },
+  {
+    "code": "SEN",
+    "entity": "Senegal"
+  },
+  {
+    "code": "SRB",
+    "entity": "Serbia"
+  },
+  {
+    "code": "SYC",
+    "entity": "Seychelles"
+  },
+  {
+    "code": "SLE",
+    "entity": "Sierra Leone"
+  },
+  {
+    "code": "SGP",
+    "entity": "Singapore"
+  },
+  {
+    "code": "SXM",
+    "entity": "Sint Maarten (Dutch part)"
+  },
+  {
+    "code": "SVK",
+    "entity": "Slovakia"
+  },
+  {
+    "code": "SVN",
+    "entity": "Slovenia"
+  },
+  {
+    "code": "SLB",
+    "entity": "Solomon Islands"
+  },
+  {
+    "code": "SOM",
+    "entity": "Somalia"
+  },
+  {
+    "code": "ZAF",
+    "entity": "South Africa"
+  },
+  {
+    "code": "KOR",
+    "entity": "South Korea"
+  },
+  {
+    "code": "SSD",
+    "entity": "South Sudan"
+  },
+  {
+    "code": "ESP",
+    "entity": "Spain"
+  },
+  {
+    "code": "LKA",
+    "entity": "Sri Lanka"
+  },
+  {
+    "code": "SDN",
+    "entity": "Sudan"
+  },
+  {
+    "code": "SUR",
+    "entity": "Suriname"
+  },
+  {
+    "code": "SWE",
+    "entity": "Sweden"
+  },
+  {
+    "code": "CHE",
+    "entity": "Switzerland"
+  },
+  {
+    "code": "SYR",
+    "entity": "Syria"
+  },
+  {
+    "code": "TJK",
+    "entity": "Tajikistan"
+  },
+  {
+    "code": "TZA",
+    "entity": "Tanzania"
+  },
+  {
+    "code": "THA",
+    "entity": "Thailand"
+  },
+  {
+    "code": "TGO",
+    "entity": "Togo"
+  },
+  {
+    "code": "TON",
+    "entity": "Tonga"
+  },
+  {
+    "code": "TTO",
+    "entity": "Trinidad and Tobago"
+  },
+  {
+    "code": "TUN",
+    "entity": "Tunisia"
+  },
+  {
+    "code": "TUR",
+    "entity": "Turkey"
+  },
+  {
+    "code": "TKM",
+    "entity": "Turkmenistan"
+  },
+  {
+    "code": "TCA",
+    "entity": "Turks and Caicos Islands"
+  },
+  {
+    "code": "TUV",
+    "entity": "Tuvalu"
+  },
+  {
+    "code": "UGA",
+    "entity": "Uganda"
+  },
+  {
+    "code": "UKR",
+    "entity": "Ukraine"
+  },
+  {
+    "code": "ARE",
+    "entity": "United Arab Emirates"
+  },
+  {
+    "code": "GBR",
+    "entity": "United Kingdom"
+  },
+  {
+    "code": "USA",
+    "entity": "United States"
+  },
+  {
+    "code": "URY",
+    "entity": "Uruguay"
+  },
+  {
+    "code": "UZB",
+    "entity": "Uzbekistan"
+  },
+  {
+    "code": "VUT",
+    "entity": "Vanuatu"
+  },
+  {
+    "code": "VEN",
+    "entity": "Venezuela"
+  },
+  {
+    "code": "VNM",
+    "entity": "Vietnam"
+  },
+  {
+    "code": "YEM",
+    "entity": "Yemen"
+  },
+  {
+    "code": "ZMB",
+    "entity": "Zambia"
+  },
+  {
+    "code": "ZWE",
+    "entity": "Zimbabwe"
+  }
+]

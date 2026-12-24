@@ -1,0 +1,18 @@
+{
+  "code": "IND",
+  "entity": "India",
+  "baseline": {
+    "erwi_score": 60.9,
+    "lays": 7.1,
+    "secondary_enrolment": 61.7,
+    "out_of_school": 61173732
+  },
+  "projected": {
+    "erwi_score": 55.0,
+    "lays": 8.0,
+    "secondary_enrolment": 66.3,
+    "students_retained": 9176060,
+    "material_waste_reduction_pct": 34.5,
+    "co2_and_paper_savings_note": "By shifting 40% of secondary instructional kits to circular/reusable models and achieving a 15% retention boost, India prevents stranding learning resources for 9,176,060 students. This saves an estimated 29,440 metric tons of virgin paper and avoids ~27,968 metric tons of CO2 emissions annually, directly advancing SDG 12.5 (waste prevention)."
+  }
+}

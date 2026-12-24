@@ -1,0 +1,447 @@
+{
+  "profile": {
+    "code": "IND",
+    "entity": "India",
+    "erwi_score": 60.9,
+    "lays": 7.1,
+    "primary_enrolment": 92.3,
+    "secondary_enrolment": 61.7,
+    "primary_to_secondary_drop": 30.6,
+    "total_out_of_school": 61173732,
+    "gender_parity_gap": 1.5,
+    "cluster_tier": "Retention Cliff",
+    "risk_level": "High",
+    "basic_edu_share_pct": 73.0,
+    "female_out_of_school_share": 44.8,
+    "female_oos_share": 44.8
+  },
+  "history": {
+    "basic_edu": [
+      {
+        "year": 2015,
+        "with_edu": 70.0,
+        "no_edu": 30.0
+      },
+      {
+        "year": 2020,
+        "with_edu": 73.0,
+        "no_edu": 27.0
+      }
+    ],
+    "enrolment": [
+      {
+        "year": 1820,
+        "primary_male": 0.1,
+        "primary_female": 0.0,
+        "secondary_male": 0.1,
+        "secondary_female": 0.0
+      },
+      {
+        "year": 1825,
+        "primary_male": 0.2,
+        "primary_female": 0.0,
+        "secondary_male": 0.1,
+        "secondary_female": 0.0
+      },
+      {
+        "year": 1830,
+        "primary_male": 0.2,
+        "primary_female": 0.0,
+        "secondary_male": 0.1,
+        "secondary_female": 0.0
+      },
+      {
+        "year": 1835,
+        "primary_male": 0.3,
+        "primary_female": 0.0,
+        "secondary_male": 0.1,
+        "secondary_female": 0.0
+      },
+      {
+        "year": 1840,
+        "primary_male": 0.4,
+        "primary_female": 0.1,
+        "secondary_male": 0.2,
+        "secondary_female": 0.0
+      },
+      {
+        "year": 1845,
+        "primary_male": 0.5,
+        "primary_female": 0.1,
+        "secondary_male": 0.2,
+        "secondary_female": 0.0
+      },
+      {
+        "year": 1850,
+        "primary_male": 0.7,
+        "primary_female": 0.1,
+        "secondary_male": 0.3,
+        "secondary_female": 0.0
+      },
+      {
+        "year": 1855,
+        "primary_male": 0.8,
+        "primary_female": 0.1,
+        "secondary_male": 0.4,
+        "secondary_female": 0.0
+      },
+      {
+        "year": 1860,
+        "primary_male": 1.1,
+        "primary_female": 0.1,
+        "secondary_male": 0.5,
+        "secondary_female": 0.0
+      },
+      {
+        "year": 1865,
+        "primary_male": 1.8,
+        "primary_female": 0.2,
+        "secondary_male": 0.6,
+        "secondary_female": 0.0
+      },
+      {
+        "year": 1870,
+        "primary_male": 2.6,
+        "primary_female": 0.3,
+        "secondary_male": 0.8,
+        "secondary_female": 0.0
+      },
+      {
+        "year": 1875,
+        "primary_male": 5.5,
+        "primary_female": 0.3,
+        "secondary_male": 0.9,
+        "secondary_female": 0.0
+      },
+      {
+        "year": 1880,
+        "primary_male": 8.3,
+        "primary_female": 0.5,
+        "secondary_male": 1.2,
+        "secondary_female": 0.0
+      },
+      {
+        "year": 1885,
+        "primary_male": 10.1,
+        "primary_female": 0.6,
+        "secondary_male": 1.7,
+        "secondary_female": 0.1
+      },
+      {
+        "year": 1890,
+        "primary_male": 10.8,
+        "primary_female": 1.0,
+        "secondary_male": 1.9,
+        "secondary_female": 0.1
+      },
+      {
+        "year": 1895,
+        "primary_male": 12.1,
+        "primary_female": 1.2,
+        "secondary_male": 1.9,
+        "secondary_female": 0.1
+      },
+      {
+        "year": 1900,
+        "primary_male": 12.4,
+        "primary_female": 1.3,
+        "secondary_male": 2.0,
+        "secondary_female": 0.1
+      },
+      {
+        "year": 1905,
+        "primary_male": 13.9,
+        "primary_female": 1.8,
+        "secondary_male": 2.2,
+        "secondary_female": 0.2
+      },
+      {
+        "year": 1910,
+        "primary_male": 15.8,
+        "primary_female": 2.5,
+        "secondary_male": 2.7,
+        "secondary_female": 0.3
+      },
+      {
+        "year": 1915,
+        "primary_male": 17.9,
+        "primary_female": 3.1,
+        "secondary_male": 3.2,
+        "secondary_female": 0.3
+      },
+      {
+        "year": 1920,
+        "primary_male": 20.6,
+        "primary_female": 3.8,
+        "secondary_male": 4.0,
+        "secondary_female": 0.3
+      },
+      {
+        "year": 1925,
+        "primary_male": 22.9,
+        "primary_female": 4.6,
+        "secondary_male": 4.9,
+        "secondary_female": 0.3
+      },
+      {
+        "year": 1930,
+        "primary_male": 28.2,
+        "primary_female": 3.9,
+        "secondary_male": 6.1,
+        "secondary_female": 0.5
+      },
+      {
+        "year": 1935,
+        "primary_male": 29.6,
+        "primary_female": 4.4,
+        "secondary_male": 5.9,
+        "secondary_female": 0.7
+      },
+      {
+        "year": 1940,
+        "primary_male": 32.1,
+        "primary_female": 6.4,
+        "secondary_male": 6.2,
+        "secondary_female": 0.9
+      },
+      {
+        "year": 1945,
+        "primary_male": 30.2,
+        "primary_female": 8.1,
+        "secondary_male": 7.7,
+        "secondary_female": 1.1
+      },
+      {
+        "year": 1950,
+        "primary_male": 48.8,
+        "primary_female": 15.9,
+        "secondary_male": 11.9,
+        "secondary_female": 2.5
+      },
+      {
+        "year": 1955,
+        "primary_male": 58.5,
+        "primary_female": 22.6,
+        "secondary_male": 16.1,
+        "secondary_female": 2.9
+      },
+      {
+        "year": 1960,
+        "primary_male": 72.4,
+        "primary_female": 20.4,
+        "secondary_male": 27.0,
+        "secondary_female": 3.2
+      },
+      {
+        "year": 1965,
+        "primary_male": 82.0,
+        "primary_female": 31.4,
+        "secondary_male": 34.7,
+        "secondary_female": 5.6
+      },
+      {
+        "year": 1970,
+        "primary_male": 69.0,
+        "primary_female": 44.0,
+        "secondary_male": 27.3,
+        "secondary_female": 12.0
+      },
+      {
+        "year": 1975,
+        "primary_male": 75.1,
+        "primary_female": 47.1,
+        "secondary_male": 26.6,
+        "secondary_female": 12.8
+      },
+      {
+        "year": 1980,
+        "primary_male": 73.1,
+        "primary_female": 52.6,
+        "secondary_male": 29.6,
+        "secondary_female": 17.6
+      },
+      {
+        "year": 1990,
+        "primary_male": 87.7,
+        "primary_female": 65.6,
+        "secondary_male": null,
+        "secondary_female": null
+      },
+      {
+        "year": 2000,
+        "primary_male": 85.2,
+        "primary_female": 73.2,
+        "secondary_male": null,
+        "secondary_female": null
+      },
+      {
+        "year": 2001,
+        "primary_male": 84.6,
+        "primary_female": 73.5,
+        "secondary_male": null,
+        "secondary_female": null
+      },
+      {
+        "year": 2002,
+        "primary_male": 83.6,
+        "primary_female": 73.9,
+        "secondary_male": null,
+        "secondary_female": null
+      },
+      {
+        "year": 2003,
+        "primary_male": 84.1,
+        "primary_female": 83.0,
+        "secondary_male": null,
+        "secondary_female": null
+      },
+      {
+        "year": 2007,
+        "primary_male": 91.3,
+        "primary_female": 90.9,
+        "secondary_male": null,
+        "secondary_female": null
+      },
+      {
+        "year": 2008,
+        "primary_male": 89.9,
+        "primary_female": 92.0,
+        "secondary_male": null,
+        "secondary_female": null
+      },
+      {
+        "year": 2009,
+        "primary_male": 89.2,
+        "primary_female": 92.3,
+        "secondary_male": null,
+        "secondary_female": null
+      },
+      {
+        "year": 2010,
+        "primary_male": 89.7,
+        "primary_female": 92.4,
+        "secondary_male": null,
+        "secondary_female": null
+      },
+      {
+        "year": 2011,
+        "primary_male": 88.9,
+        "primary_female": 92.0,
+        "secondary_male": null,
+        "secondary_female": null
+      },
+      {
+        "year": 2012,
+        "primary_male": 90.8,
+        "primary_female": 92.4,
+        "secondary_male": null,
+        "secondary_female": null
+      },
+      {
+        "year": 2013,
+        "primary_male": 91.6,
+        "primary_female": 93.0,
+        "secondary_male": 60.9,
+        "secondary_female": 62.4
+      }
+    ],
+    "out_of_school": [
+      {
+        "year": 2013,
+        "male": 33764896,
+        "female": 27408836,
+        "total": 61173732
+      }
+    ],
+    "lays": [
+      {
+        "year": 2017,
+        "value": 5.8
+      },
+      {
+        "year": 2018,
+        "value": 6.9
+      },
+      {
+        "year": 2020,
+        "value": 7.1
+      }
+    ]
+  },
+  "forecast": {
+    "secondary_enrolment": [
+      {
+        "year": 2014,
+        "predicted": 55.9
+      },
+      {
+        "year": 2015,
+        "predicted": 56.7
+      },
+      {
+        "year": 2016,
+        "predicted": 57.4
+      },
+      {
+        "year": 2017,
+        "predicted": 58.2
+      },
+      {
+        "year": 2018,
+        "predicted": 59.0
+      }
+    ],
+    "out_of_school": [
+      {
+        "year": 2014,
+        "predicted": 61173732
+      },
+      {
+        "year": 2015,
+        "predicted": 61173732
+      },
+      {
+        "year": 2016,
+        "predicted": 61173732
+      },
+      {
+        "year": 2017,
+        "predicted": 61173732
+      },
+      {
+        "year": 2018,
+        "predicted": 61173732
+      }
+    ]
+  },
+  "sdg12_plan": {
+    "cluster_tier": "Retention Cliff",
+    "bottleneck_summary": "India experiences a critical retention cliff with a 30.6% drop between primary and secondary schooling. While foundational primary access is largely established, educational resources are stranded when students discontinue before secondary completion.",
+    "interventions": [
+      {
+        "title": "Circular Textbook & Modular Kit Libraries",
+        "description": "Deploy institutional multi-year book banks and durable STEM kits for transitioning primary-to-secondary students, replacing single-use print cycles.",
+        "target_impact": "Saves $42/student annually and reduces secondary transition dropout by 18-24%.",
+        "material_strategy": "Durable binding, closed-loop return deposits, and regional refurbishing hubs.",
+        "sdg12_benefit": "Cuts single-use print textbook waste by 35-50% and reduces paper consumption.",
+        "priority": "High"
+      },
+      {
+        "title": "Secondary Transition Resource Vouchers",
+        "description": "Incentivize lower secondary progression with reusable learning packs and uniform recycling exchanges across primary feeder schools.",
+        "target_impact": "Reduces primary-to-secondary transition drop-off by up to 28% in vulnerable districts.",
+        "material_strategy": "Modular uniform swapping and digital open educational resources (OER) on low-power devices.",
+        "sdg12_benefit": "Prevents classroom material abandonment when students drop out before completing grades 6-9.",
+        "priority": "High"
+      },
+      {
+        "title": "Community Shared Learning Labs",
+        "description": "Establish centralized science and vocational resource hubs shared across clusters of 5-10 secondary schools instead of duplicative equipping.",
+        "target_impact": "Increases secondary practical science access by 65% at 30% of standard capital expenditure.",
+        "material_strategy": "Shared mobile equipment libraries with serialized asset tracking and preventive maintenance.",
+        "sdg12_benefit": "Reduces duplicate lab equipment purchasing by 60% and minimizes e-waste generation.",
+        "priority": "Medium"
+      }
+    ]
+  }
+}

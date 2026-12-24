@@ -1,0 +1,380 @@
+{
+  "profile": {
+    "code": "AFG",
+    "entity": "Afghanistan",
+    "erwi_score": 46.9,
+    "lays": 5.1,
+    "primary_enrolment": null,
+    "secondary_enrolment": 49.8,
+    "primary_to_secondary_drop": null,
+    "total_out_of_school": null,
+    "gender_parity_gap": 26.2,
+    "cluster_tier": "Retention Cliff",
+    "risk_level": "Medium",
+    "basic_edu_share_pct": null,
+    "female_out_of_school_share": null,
+    "female_oos_share": null
+  },
+  "history": {
+    "basic_edu": [],
+    "enrolment": [
+      {
+        "year": 1820,
+        "primary_male": 0.0,
+        "primary_female": 0.0,
+        "secondary_male": 0.0,
+        "secondary_female": 0.0
+      },
+      {
+        "year": 1825,
+        "primary_male": 0.0,
+        "primary_female": 0.0,
+        "secondary_male": 0.0,
+        "secondary_female": 0.0
+      },
+      {
+        "year": 1830,
+        "primary_male": 0.0,
+        "primary_female": 0.0,
+        "secondary_male": 0.0,
+        "secondary_female": 0.0
+      },
+      {
+        "year": 1835,
+        "primary_male": 0.0,
+        "primary_female": 0.0,
+        "secondary_male": 0.0,
+        "secondary_female": 0.0
+      },
+      {
+        "year": 1840,
+        "primary_male": 0.0,
+        "primary_female": 0.0,
+        "secondary_male": 0.0,
+        "secondary_female": 0.0
+      },
+      {
+        "year": 1845,
+        "primary_male": 0.0,
+        "primary_female": 0.0,
+        "secondary_male": 0.0,
+        "secondary_female": 0.0
+      },
+      {
+        "year": 1850,
+        "primary_male": 0.0,
+        "primary_female": 0.0,
+        "secondary_male": 0.0,
+        "secondary_female": 0.0
+      },
+      {
+        "year": 1855,
+        "primary_male": 0.0,
+        "primary_female": 0.0,
+        "secondary_male": 0.0,
+        "secondary_female": 0.0
+      },
+      {
+        "year": 1860,
+        "primary_male": 0.0,
+        "primary_female": 0.0,
+        "secondary_male": 0.0,
+        "secondary_female": 0.0
+      },
+      {
+        "year": 1865,
+        "primary_male": 0.0,
+        "primary_female": 0.0,
+        "secondary_male": 0.0,
+        "secondary_female": 0.0
+      },
+      {
+        "year": 1870,
+        "primary_male": 0.0,
+        "primary_female": 0.0,
+        "secondary_male": 0.0,
+        "secondary_female": 0.0
+      },
+      {
+        "year": 1875,
+        "primary_male": 0.0,
+        "primary_female": 0.0,
+        "secondary_male": 0.0,
+        "secondary_female": 0.0
+      },
+      {
+        "year": 1880,
+        "primary_male": 0.0,
+        "primary_female": 0.0,
+        "secondary_male": 0.0,
+        "secondary_female": 0.0
+      },
+      {
+        "year": 1885,
+        "primary_male": 0.0,
+        "primary_female": 0.0,
+        "secondary_male": 0.0,
+        "secondary_female": 0.0
+      },
+      {
+        "year": 1890,
+        "primary_male": 0.0,
+        "primary_female": 0.0,
+        "secondary_male": 0.0,
+        "secondary_female": 0.0
+      },
+      {
+        "year": 1895,
+        "primary_male": 0.0,
+        "primary_female": 0.0,
+        "secondary_male": 0.0,
+        "secondary_female": 0.0
+      },
+      {
+        "year": 1900,
+        "primary_male": 0.0,
+        "primary_female": 0.0,
+        "secondary_male": 0.0,
+        "secondary_female": 0.0
+      },
+      {
+        "year": 1905,
+        "primary_male": 0.0,
+        "primary_female": 0.0,
+        "secondary_male": 0.0,
+        "secondary_female": 0.0
+      },
+      {
+        "year": 1910,
+        "primary_male": 0.0,
+        "primary_female": 0.0,
+        "secondary_male": 0.0,
+        "secondary_female": 0.0
+      },
+      {
+        "year": 1915,
+        "primary_male": 0.0,
+        "primary_female": 0.0,
+        "secondary_male": 0.0,
+        "secondary_female": 0.0
+      },
+      {
+        "year": 1920,
+        "primary_male": 0.0,
+        "primary_female": 0.0,
+        "secondary_male": 0.0,
+        "secondary_female": 0.0
+      },
+      {
+        "year": 1925,
+        "primary_male": 0.0,
+        "primary_female": 0.0,
+        "secondary_male": 0.0,
+        "secondary_female": 0.0
+      },
+      {
+        "year": 1930,
+        "primary_male": 0.0,
+        "primary_female": 0.0,
+        "secondary_male": 0.0,
+        "secondary_female": 0.0
+      },
+      {
+        "year": 1935,
+        "primary_male": 0.0,
+        "primary_female": 0.0,
+        "secondary_male": 0.0,
+        "secondary_female": 0.0
+      },
+      {
+        "year": 1940,
+        "primary_male": 0.0,
+        "primary_female": 0.0,
+        "secondary_male": 0.0,
+        "secondary_female": 0.0
+      },
+      {
+        "year": 1945,
+        "primary_male": 5.5,
+        "primary_female": 0.0,
+        "secondary_male": 0.1,
+        "secondary_female": 0.0
+      },
+      {
+        "year": 1950,
+        "primary_male": 6.6,
+        "primary_female": 0.3,
+        "secondary_male": 0.6,
+        "secondary_female": 0.0
+      },
+      {
+        "year": 1955,
+        "primary_male": 8.3,
+        "primary_female": 0.9,
+        "secondary_male": 0.8,
+        "secondary_female": 0.1
+      },
+      {
+        "year": 1960,
+        "primary_male": 12.6,
+        "primary_female": 1.8,
+        "secondary_male": 1.3,
+        "secondary_female": 0.3
+      },
+      {
+        "year": 1965,
+        "primary_male": 21.0,
+        "primary_female": 4.4,
+        "secondary_male": 2.4,
+        "secondary_female": 0.8
+      },
+      {
+        "year": 1970,
+        "primary_male": 26.4,
+        "primary_female": 7.0,
+        "secondary_male": 7.9,
+        "secondary_female": 1.6
+      },
+      {
+        "year": 1975,
+        "primary_male": 34.3,
+        "primary_female": 7.0,
+        "secondary_male": 10.9,
+        "secondary_female": 1.6
+      },
+      {
+        "year": 1980,
+        "primary_male": 46.1,
+        "primary_female": 11.0,
+        "secondary_male": 13.8,
+        "secondary_female": 3.5
+      },
+      {
+        "year": 1993,
+        "primary_male": 38.8,
+        "primary_female": 13.7,
+        "secondary_male": 20.6,
+        "secondary_female": 7.8
+      },
+      {
+        "year": 2007,
+        "primary_male": null,
+        "primary_female": null,
+        "secondary_male": 38.0,
+        "secondary_female": 14.4
+      },
+      {
+        "year": 2013,
+        "primary_male": null,
+        "primary_female": null,
+        "secondary_male": 58.9,
+        "secondary_female": 32.8
+      },
+      {
+        "year": 2014,
+        "primary_male": null,
+        "primary_female": null,
+        "secondary_male": 58.3,
+        "secondary_female": 33.2
+      },
+      {
+        "year": 2015,
+        "primary_male": null,
+        "primary_female": null,
+        "secondary_male": 57.3,
+        "secondary_female": 32.9
+      },
+      {
+        "year": 2016,
+        "primary_male": null,
+        "primary_female": null,
+        "secondary_male": 58.9,
+        "secondary_female": 33.8
+      },
+      {
+        "year": 2017,
+        "primary_male": null,
+        "primary_female": null,
+        "secondary_male": 61.1,
+        "secondary_female": 35.1
+      },
+      {
+        "year": 2018,
+        "primary_male": null,
+        "primary_female": null,
+        "secondary_male": 62.9,
+        "secondary_female": 36.7
+      }
+    ],
+    "out_of_school": [],
+    "lays": [
+      {
+        "year": 2017,
+        "value": 4.9
+      },
+      {
+        "year": 2018,
+        "value": 4.9
+      },
+      {
+        "year": 2020,
+        "value": 5.1
+      }
+    ]
+  },
+  "forecast": {
+    "secondary_enrolment": [
+      {
+        "year": 2019,
+        "predicted": 53.5
+      },
+      {
+        "year": 2020,
+        "predicted": 55.6
+      },
+      {
+        "year": 2021,
+        "predicted": 57.6
+      },
+      {
+        "year": 2022,
+        "predicted": 59.6
+      },
+      {
+        "year": 2023,
+        "predicted": 61.7
+      }
+    ],
+    "out_of_school": []
+  },
+  "sdg12_plan": {
+    "cluster_tier": "Retention Cliff",
+    "bottleneck_summary": "Afghanistan experiences a critical retention cliff with a elevated drop between primary and secondary schooling. While foundational primary access is largely established, educational resources are stranded when students discontinue before secondary completion.",
+    "interventions": [
+      {
+        "title": "Circular Textbook & Modular Kit Libraries",
+        "description": "Deploy institutional multi-year book banks and durable STEM kits for transitioning primary-to-secondary students, replacing single-use print cycles.",
+        "target_impact": "Saves $42/student annually and reduces secondary transition dropout by 18-24%.",
+        "material_strategy": "Durable binding, closed-loop return deposits, and regional refurbishing hubs.",
+        "sdg12_benefit": "Cuts single-use print textbook waste by 35-50% and reduces paper consumption.",
+        "priority": "High"
+      },
+      {
+        "title": "Secondary Transition Resource Vouchers",
+        "description": "Incentivize lower secondary progression with reusable learning packs and uniform recycling exchanges across primary feeder schools.",
+        "target_impact": "Reduces primary-to-secondary transition drop-off by up to 28% in vulnerable districts.",
+        "material_strategy": "Modular uniform swapping and digital open educational resources (OER) on low-power devices.",
+        "sdg12_benefit": "Prevents classroom material abandonment when students drop out before completing grades 6-9.",
+        "priority": "High"
+      },
+      {
+        "title": "Community Shared Learning Labs",
+        "description": "Establish centralized science and vocational resource hubs shared across clusters of 5-10 secondary schools instead of duplicative equipping.",
+        "target_impact": "Increases secondary practical science access by 65% at 30% of standard capital expenditure.",
+        "material_strategy": "Shared mobile equipment libraries with serialized asset tracking and preventive maintenance.",
+        "sdg12_benefit": "Reduces duplicate lab equipment purchasing by 60% and minimizes e-waste generation.",
+        "priority": "Medium"
+      }
+    ]
+  }
+}

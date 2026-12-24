@@ -1,0 +1,52 @@
+name: LearnLens CI/CD Automated Test & Deploy Pipeline
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: Run Verification Suite
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout Code Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Verify & Run Data Pipeline (204 Countries)
+        run: |
+          python -c "from pipeline import EduCyclePipeline; p = EduCyclePipeline(); p.run()"
+
+      - name: Execute End-to-End API Test Suite
+        run: |
+          python tests/test_endpoints.py
+
+      - name: Execute Comprehensive Simulator Test Suite
+        run: |
+          python tests/test_simulator.py
+
+  deploy:
+    name: Automated Production Deployment
+    needs: test
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Confirm Tests Passed
+        run: |
+          echo "All LearnLens verification checks passed!"
+          echo "Ready for automatic deployment to Vercel / Render."

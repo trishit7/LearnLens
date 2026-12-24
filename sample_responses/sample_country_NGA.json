@@ -1,0 +1,146 @@
+{
+  "profile": {
+    "code": "NGA",
+    "entity": "Nigeria",
+    "erwi_score": 47.0,
+    "lays": 5.0,
+    "primary_enrolment": 64.0,
+    "secondary_enrolment": null,
+    "primary_to_secondary_drop": null,
+    "total_out_of_school": null,
+    "gender_parity_gap": null,
+    "cluster_tier": "Quality Deficit",
+    "risk_level": "Medium",
+    "basic_edu_share_pct": 77.0,
+    "female_out_of_school_share": null,
+    "female_oos_share": null
+  },
+  "history": {
+    "basic_edu": [
+      {
+        "year": 2015,
+        "with_edu": 72.0,
+        "no_edu": 28.0
+      },
+      {
+        "year": 2020,
+        "with_edu": 77.0,
+        "no_edu": 23.0
+      }
+    ],
+    "enrolment": [
+      {
+        "year": 1999,
+        "primary_male": 67.6,
+        "primary_female": 56.3,
+        "secondary_male": null,
+        "secondary_female": null
+      },
+      {
+        "year": 2000,
+        "primary_male": 70.8,
+        "primary_female": 59.2,
+        "secondary_male": null,
+        "secondary_female": null
+      },
+      {
+        "year": 2004,
+        "primary_male": 71.1,
+        "primary_female": 61.5,
+        "secondary_male": null,
+        "secondary_female": null
+      },
+      {
+        "year": 2005,
+        "primary_male": 71.4,
+        "primary_female": 62.1,
+        "secondary_male": null,
+        "secondary_female": null
+      },
+      {
+        "year": 2006,
+        "primary_male": 71.3,
+        "primary_female": 63.3,
+        "secondary_male": null,
+        "secondary_female": null
+      },
+      {
+        "year": 2007,
+        "primary_male": 77.6,
+        "primary_female": 62.7,
+        "secondary_male": null,
+        "secondary_female": null
+      },
+      {
+        "year": 2008,
+        "primary_male": 69.8,
+        "primary_female": 56.7,
+        "secondary_male": null,
+        "secondary_female": null
+      },
+      {
+        "year": 2009,
+        "primary_male": 70.6,
+        "primary_female": 57.9,
+        "secondary_male": null,
+        "secondary_female": null
+      },
+      {
+        "year": 2010,
+        "primary_male": 69.9,
+        "primary_female": 58.1,
+        "secondary_male": null,
+        "secondary_female": null
+      }
+    ],
+    "out_of_school": [],
+    "lays": [
+      {
+        "year": 2017,
+        "value": 4.2
+      },
+      {
+        "year": 2018,
+        "value": 5.0
+      },
+      {
+        "year": 2020,
+        "value": 5.0
+      }
+    ]
+  },
+  "forecast": {
+    "secondary_enrolment": [],
+    "out_of_school": []
+  },
+  "sdg12_plan": {
+    "cluster_tier": "Quality Deficit",
+    "bottleneck_summary": "Despite achieving moderate secondary enrolment, Nigeria yields only 5.0 Learning-Adjusted Years of School (LAYS). Physical classroom investments are underutilized due to low instructional efficiency and learning outcome dilution.",
+    "interventions": [
+      {
+        "title": "Teacher Pedagogy Toolkits & Structured Lesson Plans",
+        "description": "Replace repetitive single-use workbooks with standardized scripted lesson modules that convert classroom seated time into actual foundational literacy.",
+        "target_impact": "Boosts Learning-Adjusted Years of School (LAYS) by 1.2 to 1.8 years over 3-year cycles.",
+        "material_strategy": "Modular binder systems where only updated pedagogical modules are printed rather than replacing whole books.",
+        "sdg12_benefit": "Reduces annual curriculum reprint paper waste by 55% across primary and secondary schools.",
+        "priority": "High"
+      },
+      {
+        "title": "Formative Assessment & Adaptive Learning Kits",
+        "description": "Implement reusable diagnostic learning mats and peer-tutoring activity slates to track reading and math proficiency continuously.",
+        "target_impact": "Prevents the hidden failure where enrolled students spend years in class without achieving basic literacy.",
+        "material_strategy": "Dry-erase laminated diagnostic mats and durable tactile math manipulatives.",
+        "sdg12_benefit": "Replaces hundreds of thousands of single-use printed test booklets per district yearly.",
+        "priority": "High"
+      },
+      {
+        "title": "Curriculum Life-Cycle Optimization & Rationalization",
+        "description": "Align syllabus revisions to 5-year cycles with digital errata addenda rather than initiating full national textbook reprints for minor changes.",
+        "target_impact": "Saves national educational ministries 20-30% of their annual instructional procurement budget.",
+        "material_strategy": "Standardized book specs, digital companion portals, and standardized paper weights.",
+        "sdg12_benefit": "Halts premature pulping and destruction of obsolete textbook inventories.",
+        "priority": "Medium"
+      }
+    ]
+  }
+}

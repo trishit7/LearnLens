@@ -1,0 +1,42 @@
+# Sensitive Data (Excluded from Docker container builds)
+processed/contact_messages.json
+*contact_messages*.json
+contact_messages.json
+.env
+.env.*
+.env.local
+.env.production
+*.pem
+*.key
+credentials.json
+
+# Git, Node, CI & Docs
+.git
+.github
+.gitignore
+.vercel
+.vercelignore
+.deploy_bundle
+node_modules
+README.md
+DEPLOYMENT.md
+
+# Python Caches & Virtual Environments
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+venv
+.venv
+
+# Agent & IDE Configurations
+.agents
+.gemini
+.vscode
+.idea
+
+# Testing & Logs
+.pytest_cache
+.coverage
+htmlcov/
+*.log
